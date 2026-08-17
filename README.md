@@ -1,6 +1,29 @@
 # SOVEREIGN — Battle for the Crown
 
-**Alpha v0.4** — Three-faction card battler CCG
+**Alpha v0.5** — Three-faction card battler CCG
+
+## Novedades v0.5
+
+- **🗺️ Tablero 8×5** — 40 tiles. Fila 1 Base P1 · 2-3 territorio P1 · **4-5 MID** ·
+  6-7 territorio P2 · 8 Base P2. Cada jugador tiene 3 filas propias y hay 2 filas de Mid.
+- **🌍 Mid Location** — al empezar cada match sale 1 de 6 al azar. La genera el juego (no el deck),
+  dura toda la partida y afecta solo las 10 casillas del Mid:
+
+  | Location | Efecto |
+  |---|---|
+  | ☠️ Withered Lands | Units en Mid: −1 ATK / −1 HP |
+  | ⚔️ War Grounds | Units en Mid: +2 ATK |
+  | 📜 Hall of Knowledge | 1+ Unit en Mid → robas 1 carta extra |
+  | 💎 Mana Wells | 2+ Units en Mid → +1 maná ese turno |
+  | 🔇 Silent Grounds | Texto de carta desactivado mientras esté en Mid |
+  | 🏰 Merchant's Crossing | 2+ Units en Mid → tus cartas cuestan −1 |
+
+- **👣 MOV por coste** — 1-3 maná → MOV 1 · 4-6 → MOV 2 · 7+ → MOV 3. MOV pasa a ser
+  predecible mirando el coste. Las cartas rompen la regla con **Swift** (+1 MOV):
+  Ash Runner, Ember Hound, War Beast y River Stag lo tienen. Dragon Egg (0) y
+  Ancient Dragon (3) llevan valor fijo.
+- **🌎 Fields independientes** — cada jugador puede tener el suyo activo a la vez.
+  Jugar otro reemplaza **solo el tuyo**. Ya no destruye el del rival.
 
 ## Novedades v0.4
 
@@ -68,40 +91,27 @@
 
 No dependencies, no build step. Just open in browser.
 
-## Notas de balance (medido con el simulador, v0.4)
+## Notas de balance (medido con el simulador, v0.5)
 
 Round-robin completo bot vs bot: cada par jugado por ambos lados, 80 partidas por lado.
 
-| Mazo | Victorias | Partidas decididas | Winrate |
-|------|----------:|-------------------:|--------:|
-| **ONSLAUGHT**  | 231 | 296 | **78.0%** |
-| AWAKENING      | 114 | 303 | 37.6% |
-| GRAVEBOUND     |  94 | 279 | 33.7% |
+| Mazo | Victorias | Decididas | Winrate v0.5 | Winrate v0.4 |
+|------|----------:|----------:|-------------:|-------------:|
+| **ONSLAUGHT** | 206 | 301 | **68.4%** | 78.0% |
+| GRAVEBOUND    | 134 | 294 | 45.6% | 33.7% |
+| AWAKENING     | 114 | 313 | 36.4% | 37.6% |
 
-**Onslaught está sobrecargado.** Gana ~78% contra cualquiera, y lo hace juegue de
-primero o de segundo — no es ventaja de turno:
+El tablero de 8 filas y el MOV por coste **acercaron mucho el balance**: Onslaught
+baja de 78% a 68%, y Gravebound sube de 34% a 46%. La razón es directa — con MOV
+derivado del coste, las Units caras de Gravebound (Grave Warden, Necromancer,
+Death Titan, todas de MOV 1 antes) ahora mueven 2 y llegan a cruzar el tablero.
 
-| Duelo | Gana P1 | Gana P2 |
-|-------|--------:|--------:|
-| Onslaught (P1) vs Gravebound (P2) | 75 | 22 |
-| Gravebound (P1) vs Onslaught (P2) | 26 | 71 |
+En el duelo directo Onslaught vs Gravebound se nota: era 75/22, ahora **59/49**.
 
-Onslaught gana en las dos direcciones. El orden de turno en cambio está sano: el
-espejo Awakening vs Awakening da **55 / 50**, así que el 🪙 Mana Token compensa bien
-al segundo jugador.
+**Sigue pendiente:** Onslaught al 68% y Awakening al 36%. Awakening no se benefició
+del cambio porque ya tenía sus Units caras bien posicionadas — su problema es otro.
 
-Efecto del ataque del Rey sobre la duración (Onslaught vs Gravebound, 120 partidas):
-
-| KING_ATK | Sin resolver a 60 turnos | Turno medio |
-|---------:|-------------------------:|------------:|
-| 0        |                    2 (2%) | 17.3 |
-| 2        |                  15 (13%) | 17.9 |
-| **3**    |              **17 (14%)** | 17.1 |
-| 4        |                  23 (19%) | 17.7 |
-
-El Rey atacante frena algo el remate pero no estanca la partida. A 3 está bien.
-
-Para probar otro valor, abre la consola del navegador y escribe `KING_ATK=2`.
+Para probar otro valor del Rey, abre la consola del navegador y escribe `KING_ATK=2`.
 
 ---
 
