@@ -11,7 +11,7 @@
   --gold:#d9b45e; --gold-dim:#8a7440; --gold-bright:#f0d38a;
   --txt:#dfe6ee; --dim:#8b9aa9;
   --redglow:#ff5a45; --grnglow:#6ee06a; --blkglow:#9b9bb0;
-  --ts:44px; --lbl:14px;
+  --ts:44px; --lbl:14px; --gut:30px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);
@@ -58,11 +58,30 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);co
 @media(min-width:940px){ .rail{display:flex} }
 .boardarea{flex:1;min-width:0;min-height:0;display:grid;place-items:center}
 
-.boardbox{background:linear-gradient(180deg,#0e141a,#0a0f14);border:1px solid var(--line);
+.boardbox{position:relative;background:linear-gradient(180deg,#0e141a,#0a0f14);border:1px solid var(--line);
   border-radius:10px;padding:6px;display:grid;
-  grid-template-columns:var(--lbl) repeat(5,var(--ts));
+  grid-template-columns:var(--gut) repeat(5,var(--ts));
   grid-template-rows:var(--lbl) repeat(7,var(--ts));
   gap:3px}
+/* ---- cementerios en la esquina de cada jugador ---- */
+.gy{position:absolute;left:2px;z-index:6;cursor:pointer;
+  width:max(26px,calc(var(--ts)*.4));height:max(26px,calc(var(--ts)*.4));
+  border-radius:8px;border:1px solid var(--line2);
+  background:linear-gradient(160deg,#1c1c24,#0d0d12);
+  display:grid;place-items:center;font-size:max(13px,calc(var(--ts)*.22));
+  box-shadow:0 3px 10px rgba(0,0,0,.65);transition:transform .1s,border-color .12s}
+.gy:active{transform:scale(.9)}
+.gy.g0{border-color:#2f6b34} .gy.g1{border-color:#7a2b22}
+.gy.top{top:2px} .gy.bot{bottom:2px}
+.gy .n{position:absolute;bottom:-5px;right:-5px;min-width:15px;height:15px;padding:0 3px;
+  border-radius:8px;background:#0a0d10;border:1px solid var(--gold);color:var(--gold-bright);
+  font-size:9px;font-weight:700;display:grid;place-items:center;line-height:1}
+.pilelist{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0;max-height:44dvh;overflow-y:auto}
+.pilerow{display:flex;align-items:center;gap:6px;width:100%;padding:4px 6px;border-radius:6px;
+  border:1px solid var(--line);background:var(--panel2)}
+.pilerow .g{font-size:17px;width:22px;text-align:center}
+.pilerow .nm{flex:1;font-size:11px;color:var(--txt)}
+.pilerow .ct{font-size:11px;font-weight:700;color:var(--gold-bright)}
 .hlbl,.vlbl{display:grid;place-items:center;font-family:Georgia,serif;color:var(--gold);
   font-size:calc(var(--ts)*.24);line-height:1}
 .vlbl{color:var(--gold-dim)}
@@ -107,8 +126,11 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);co
 
 .dock{flex:none;background:linear-gradient(180deg,#0b1015,#080b0e);border-top:1px solid var(--line);
   padding:5px 8px 7px}
-.dockbar{display:flex;align-items:center;gap:6px;margin-bottom:4px;overflow-x:auto;scrollbar-width:none}
-.dockbar::-webkit-scrollbar{display:none}
+.dockbar{display:flex;align-items:center;gap:5px;margin-bottom:4px;flex-wrap:wrap}
+/* fila de acciones: nunca hace scroll, nunca se parte — siempre alcanzable */
+.dockbar2{flex-wrap:nowrap;margin-bottom:3px;min-width:0}
+.dockbar2>.rowflex{flex:0 1 auto;min-width:0;overflow:hidden;flex-wrap:nowrap}
+.dockspacer{flex:1 1 0;min-width:2px}
 .handscroll{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
 .handscroll::-webkit-scrollbar{display:none}
 .card{position:relative;flex:none;width:76px;border-radius:8px;border:1.5px solid var(--line2);
@@ -240,6 +262,21 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);co
   .cardpop{width:min(260px,calc(100vw - 20px))}
   .dart{height:52px;font-size:34px}
 }
+/* ---- móvil estrecho: todo entra sin scroll lateral ---- */
+@media(max-width:620px){
+  .dock{padding:4px 6px 6px}
+  .btn{padding:6px 9px;font-size:11.5px}
+  .btn.sm{padding:5px 7px;font-size:10.5px}
+  .btn.icon{padding:5px 7px;font-size:12px}
+  .btn.end{font-size:11px;padding:6px 9px}
+  .chip{padding:2px 6px;font-size:9.5px}
+  .hint{white-space:normal;line-height:1.25;max-height:2.5em}
+}
+@media(max-width:430px){
+  .btn.end .lbl{display:none}
+  .btn.end{letter-spacing:0}
+  .dockbar{gap:4px}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -277,7 +314,9 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);co
       <div class="panel" style="flex:none">
         <div class="ptitle">Leyenda</div>
         <div class="leg"><div class="legicon kg">👑</div>
-          <div class="legtxt"><b>Rey</b><span>Entra en su tile para ganar</span></div></div>
+          <div class="legtxt"><b>Rey</b><span>3 ATK, sin HP. Repele a quien no sobreviva. Se mueve 1 casilla lateral en su Base</span></div></div>
+        <div class="leg"><div class="legicon kg">🪦</div>
+          <div class="legtxt"><b>Cementerio</b><span>Toca la esquina para ver el descarte</span></div></div>
         <div class="leg"><div class="legicon mt">⛰️</div>
           <div class="legtxt"><b>Montaña</b><span>Solo vuelan por encima</span></div></div>
         <div class="leg"><div class="legicon rv">🌊</div>
@@ -307,13 +346,15 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);co
 
   <div class="dock">
     <div class="dockbar">
-      <div class="rowflex" id="manabar" style="flex:none"></div>
-      <div class="rowflex" id="abilitybar" style="flex:none"></div>
-      <div class="rowflex" id="actions" style="flex:none"></div>
-      <div style="flex:1;min-width:4px"></div>
+      <div class="rowflex" id="manabar"></div>
+      <div class="rowflex" id="abilitybar"></div>
+    </div>
+    <div class="dockbar dockbar2">
+      <div class="rowflex" id="actions"></div>
+      <div class="dockspacer"></div>
       <button class="btn icon ghost" id="btnInfo" title="Registro y reglas">📜</button>
       <button class="btn sm ghost" id="btnCancel">✕</button>
-      <button class="btn end" id="btnEnd">⚔️ Terminar</button>
+      <button class="btn end" id="btnEnd">⚔️ <span class="lbl">Terminar</span></button>
     </div>
     <div class="hint" id="hint">—</div>
     <div class="handscroll" id="hand" style="margin-top:4px"></div>
@@ -340,7 +381,10 @@ const baseRow = p => p === 0 ? 0 : 6;
 const territoryOf = r => r <= 2 ? 0 : (r >= 4 ? 1 : null);
 const COLORNAME = { R:'🔴', B:'⚫', G:'🟢' };
 const FIELDNAME = { burn:'🔥 Burning Lands', decay:'☠️ Decay', grow:'🌿 Living Earth' };
-const VERSION = 'Alpha v0.3';
+const VERSION = 'Alpha v0.4';
+/* El Rey se defiende: pega KING_ATK a quien intente entrar en su tile.
+   No tiene HP — no se le mata a daño, solo se le captura sobreviviendo al golpe. */
+let KING_ATK = 3;   // ajustable en consola para balancear: KING_ATK=2
 
 let HEADLESS = false;
 let SPEED = 520;
@@ -489,7 +533,7 @@ function newState(opts){
       id:i, name:i===0?'Player 1':'Player 2', mode:opts.mode[i],
       deck:[], hand:[], discard:[],
       pool:{R:0,B:0,G:0}, av:{R:0,B:0,G:0}, uni:0, burned:false, field:null, exhaust:0,
-      king:{col:null, revealed:false, used:false},
+      king:{col:null, revealed:false, used:false, moved:false},
       extraMoves:0, manaToken: i===1, deployedCols:[], wildBurn:0,
       deckIdx:opts.decks[i], deckName:DECKS[opts.decks[i]].name, color:DECKS[opts.decks[i]].color, ms:0
     })),
@@ -605,6 +649,24 @@ function computeMoves(u){
   }
   return res;
 }
+/* ---- Rey: se desplaza 1 casilla izq/der, sin salir de su Base ---- */
+function kingMoves(pid){
+  const p=P(pid), br=baseRow(pid), out=[];
+  if(p.king.col===null || p.king.moved) return out;
+  for(const dc of [-1,1]){
+    const c=p.king.col+dc;
+    if(!inB(br,c) || tile(br,c).unit) continue;
+    out.push({r:br,c});
+  }
+  return out;
+}
+function moveKing(pid,c){
+  const p=P(pid), br=baseRow(pid);
+  if(!kingMoves(pid).some(m=>m.c===c)) return;
+  p.king.col=c; p.king.moved=true;
+  log(`👑 El Rey de ${p.name} se desplaza a ${COLS[c]}${br+1}`,p.id);
+  S_.sel=null; S_.moveMap=null; if(!HEADLESS) render();
+}
 /* Dijkstra multi-origen ignorando Units (para heurística del bot) */
 function distField(targets, flying){
   const d={}; const q=[];
@@ -632,7 +694,7 @@ function startTurn(){
   allUnits().forEach(({u})=>{ u.prevent=0;
     if(u.owner===p.id){ u.moved=false; u.summoned=false; u.extraMove=false;
       u.necroUsed=false; u.collectorUsed=false; u.shamanUsed=false; } });
-  p.burned=false; p.extraMoves=0; p.king.used=false; p.uni=0; p.wildBurn=0;
+  p.burned=false; p.extraMoves=0; p.king.used=false; p.king.moved=false; p.uni=0; p.wildBurn=0;
   p.av={R:p.pool.R,B:p.pool.B,G:p.pool.G};
   if(p.exhaust>0){
     let n=p.exhaust;
@@ -819,8 +881,19 @@ function doMove(u,dest,mm){
   if(u.tags.includes('charger')) u.chargerUsed=true;
 
   if(isCap){
+    const kp=kingAt(dest.r,dest.c);
+    /* el Rey se defiende: pega primero. Si mata al asaltante, el asalto se repele */
+    if(!kp.king.revealed){ kp.king.revealed=true;
+      log(`👑 <b>REVEAL</b> — el Rey de ${kp.name} sale a defenderse en ${COLS[dest.c]}${dest.r+1}`); }
+    log(`👑 El Rey de ${kp.name} se defiende con ${KING_ATK} ATK contra ${u.name} (${u.hp} HP)`,kp.id);
+    damage(u,KING_ATK,'Rey');
+    if(u.hp<=0){
+      log(`🛡️ <b>Asalto repelido</b> — el Rey de ${kp.name} resiste`,kp.id);
+      S_.sel=null; S_.moveMap=null; if(!HEADLESS) render();
+      return;
+    }
     S_.board[from.r][from.c].unit=null; S_.board[dest.r][dest.c].unit=u;
-    endGame(u.owner,`${u.name} entró al tile del Rey`); return;
+    endGame(u.owner,`${u.name} sobrevivió al Rey y entró en su tile`); return;
   }
   if(isAtk){ initiateCombat(u,tile(dest.r,dest.c).unit,from,dest,info.cost); return; }
   S_.board[from.r][from.c].unit=null; S_.board[dest.r][dest.c].unit=u;
@@ -1091,7 +1164,9 @@ function botBestMove(pid,ctx){
   allUnits().forEach(({u,r,c})=>{
     if(u.owner!==pid||!canMove(u)) return;
     const mm=computeMoves(u); if(!mm) return;
-    for(const m of Object.values(mm.capture)) { const s=99999; if(!best||s>best.s) best={s,u,dest:m,mm}; }
+    /* el Rey pega KING_ATK: solo asalta quien sobreviva al golpe */
+    for(const m of Object.values(mm.capture)) { if(u.hp<=KING_ATK) continue;
+      const s=99999; if(!best||s>best.s) best={s,u,dest:m,mm}; }
     for(const m of Object.values(mm.attack)) { const s=scoreAttack(u,m,m.cost,ctx); if(!best||s>best.s) best={s,u,dest:m,mm}; }
     for(const m of Object.values(mm.move))   { const s=scoreMove(u,m,ctx);        if(!best||s>best.s) best={s,u,dest:m,mm}; }
   });
@@ -1272,9 +1347,26 @@ function botPlayCard(pid,ctx){
   }
   return false;
 }
+/* el Rey esquiva: si alguien que sobrevive su golpe puede alcanzar su casilla, se corre al lado */
+function botMoveKing(pid){
+  const p=P(pid), br=baseRow(pid);
+  const opts=kingMoves(pid); if(!opts.length) return false;
+  const maps=[];
+  allUnits().forEach(x=>{
+    if(x.u.owner===pid || x.u.hp<=KING_ATK) return;
+    const mm=computeMoves(x.u); if(mm) maps.push(mm);
+  });
+  if(!maps.length) return false;
+  const hot=c=>maps.some(mm=>mm.capture[K(br,c)]||mm.move[K(br,c)]);
+  if(!hot(p.king.col)) return false;
+  const safe=opts.filter(m=>!hot(m.c));
+  if(!safe.length) return false;
+  moveKing(pid,safe[0].c); return true;
+}
 function botAct(){
   const pid=S_.cur, p=P(pid);
   if(S_.winner!==null) return false;
+  if(botMoveKing(pid)) return true;
   if(botBurn(p)) return true;
   const ctx=botCtx(pid);
   if(botPlayCard(pid,ctx)) return true;
@@ -1469,8 +1561,8 @@ function fitBoard(){
   const area=$('boardarea'); if(!area) return;
   const W=area.clientWidth, H=area.clientHeight;
   if(!W||!H) return;
-  const PAD=12, GAP=3, LBL=14;
-  const tw=(W-PAD-LBL-GAP*6)/5;
+  const PAD=12, GAP=3, GUT=30, LBL=14;
+  const tw=(W-PAD-GUT-GAP*6)/5;
   const th=(H-PAD-LBL-GAP*8)/7;
   const cap=window.innerWidth>=940?92:86;
   const ts=Math.max(20,Math.min(tw,th,cap));
@@ -1481,7 +1573,19 @@ function renderBoard(){
   let frag;
   try{ frag=buildBoard(v); }
   catch(err){ reportError('renderBoard',err); return; }
-  box.innerHTML=''; frag.forEach(el=>box.appendChild(el)); fitBoard();
+  box.innerHTML=''; frag.forEach(el=>box.appendChild(el));
+  /* cementerio en la esquina de cada jugador: el de arriba es quien tiene la base arriba */
+  box.appendChild(gyEl(v===0?1:0,'top'));
+  box.appendChild(gyEl(v===0?0:1,'bot'));
+  fitBoard();
+}
+function gyEl(pid,pos){
+  const p=P(pid), e=document.createElement('div');
+  e.className='gy '+pos+' g'+pid;
+  e.innerHTML=`🪦<span class="n">${p.discard.length}</span>`;
+  e.title=`Cementerio de ${p.name} (${p.discard.length})`;
+  e.onclick=ev=>{ ev.stopPropagation(); showPile(p); };
+  return e;
 }
 function buildBoard(v){
   const out=[];
@@ -1589,12 +1693,19 @@ function clickTile(r,c){
     const k=K(r,c);
     if(S_.moveMap.move[k]||S_.moveMap.attack[k]||S_.moveMap.capture[k]) return doMove(S_.sel.unit,{r,c},S_.moveMap);
   }
+  /* Rey seleccionado: toca una casilla contigua de tu Base para desplazarlo */
+  if(S_.sel&&S_.sel.type==='king'&&kingMoves(S_.cur).some(m=>m.r===r&&m.c===c)) return moveKing(S_.cur,c);
   const u=tile(r,c).unit;
   if(u&&u.owner===S_.cur){
     if(S_.sel&&S_.sel.unit===u){ clearSel(); render(); return; }
     S_.sel={type:'unit',unit:u};
     S_.moveMap=canMove(u)?computeMoves(u):null;
     render(); return;
+  }
+  const kk=kingAt(r,c);
+  if(kk&&kk.id===S_.cur&&!u){
+    if(S_.sel&&S_.sel.type==='king'){ clearSel(); render(); return; }
+    S_.sel={type:'king'}; S_.moveMap=null; render(); return;
   }
   clearSel(); render();
 }
@@ -1646,7 +1757,11 @@ function renderAbilities(){
   }
 }
 const RULES_HTML=`
-  <b>Victoria:</b> entra con una Unit al tile del Rey enemigo.<br>
+  <b>Victoria:</b> entra con una Unit al tile del Rey enemigo — pero el Rey se defiende.<br>
+  <b>👑 El Rey:</b> ${KING_ATK} ATK y sin HP. Golpea a quien intente entrar en su tile: si la Unit
+  queda a 0 HP, el asalto se repele. Solo entra quien sobreviva. Además puede desplazarse
+  <u>1 casilla a izquierda o derecha</u> por turno, sin salir nunca de su fila de Base.
+  Defenderse lo revela.<br>
   <b>Movimiento:</b> gratis. 1 movimiento por Unit por turno; MOV = distancia. Entrar en combate lo termina.<br>
   <b>Maná:</b> quema 1 carta por turno → +1 maná permanente de su color.<br>
   <b>⛰️ Montaña:</b> Ground no entra ni atraviesa. <b>🌊 Río:</b> entrar cuesta 2 MOV; salir cuesta 1.<br>
@@ -1725,6 +1840,10 @@ function tileEl(r,c){
   if(S_.moveMap){
     if(S_.moveMap.move[key]) d.classList.add('reach');
     if(S_.moveMap.attack[key]||S_.moveMap.capture[key]) d.classList.add('attack');
+  }
+  if(S_.sel&&S_.sel.type==='king'&&S_.phase==='play'){
+    if(k&&k.id===S_.cur) d.classList.add('sel');
+    if(kingMoves(S_.cur).some(m=>m.r===r&&m.c===c)) d.classList.add('reach');
   }
   if(S_.pendingCard){
     const pc=S_.pendingCard;
@@ -1823,6 +1942,13 @@ function renderHint(){
     }
     return;
   }
+  if(S_.sel&&S_.sel.type==='king'){
+    const n=kingMoves(p.id).length;
+    if(p.king.moved) hint.innerHTML=`👑 <b>Tu Rey</b> ${KING_ATK} ATK · ya se desplazó este turno`;
+    else if(!n) hint.innerHTML=`👑 <b>Tu Rey</b> ${KING_ATK} ATK · sin casillas libres a los lados`;
+    else hint.innerHTML=`👑 <b>Tu Rey</b> ${KING_ATK} ATK · toca una casilla marcada para desplazarlo`;
+    return;
+  }
   if(S_.sel&&S_.sel.type==='unit'){
     const u=S_.sel.unit;
     if(u.rooted>0) hint.innerHTML=`<b>${u.name}</b> — ⛓️ inmovilizada este turno`;
@@ -1884,9 +2010,16 @@ function openReclaim(cands,idx){
 }
 function showPile(p){
   const cnt={}; p.discard.forEach(c=>cnt[c.key]=(cnt[c.key]||0)+1);
-  const rows=Object.entries(cnt).map(([k,n])=>`<div>${n}× ${DB[k].name}</div>`).join('')||'<div>Vacío</div>';
-  openOverlay(`<h2>Descarte — ${p.name}</h2><div class="rules" style="margin:10px 0">${rows}</div>
-    <div style="text-align:right"><button class="btn" onclick="closeOverlay()">Cerrar</button></div>`);
+  const rows=Object.entries(cnt)
+    .sort((a,b)=>(DB[a[0]].cost-DB[b[0]].cost)||DB[a[0]].name.localeCompare(DB[b[0]].name))
+    .map(([k,n])=>`<div class="pilerow"><span class="g">${DB[k].glyph||'✦'}</span>
+      <span class="nm">${DB[k].name} <span style="color:var(--dim)">· ${COLORNAME[DB[k].color]}${DB[k].cost}</span></span>
+      <span class="ct">×${n}</span></div>`).join('')
+    ||'<div class="pilerow"><span class="nm" style="color:var(--dim)">Cementerio vacío</span></div>';
+  openOverlay(`<h2>🪦 Cementerio — ${p.name}</h2>
+    <p>${p.deckName} · <b>${p.discard.length}</b> carta(s) en el descarte</p>
+    <div class="pilelist">${rows}</div>
+    <div style="text-align:right"><button class="btn primary" onclick="closeOverlay()">Cerrar</button></div>`);
 }
 function showGameOver(why){
   const w=P(S_.winner), total=Date.now()-S_.t0;

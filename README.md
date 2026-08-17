@@ -1,6 +1,20 @@
 # SOVEREIGN — Battle for the Crown
 
-**Alpha v0.3** — Three-faction card battler CCG
+**Alpha v0.4** — Three-faction card battler CCG
+
+## Novedades v0.4
+
+- **👑 El Rey se defiende** — 3 ATK, sin HP. Golpea a quien intente entrar en su casilla:
+  si la Unit queda a 0 HP, el asalto se repele. Solo entra quien sobreviva al golpe.
+  Defenderse lo revela.
+- **👑 El Rey se desplaza** — 1 casilla a izquierda o derecha por turno, sin salir nunca
+  de su fila de Base. Toca su casilla para seleccionarlo.
+- **🪦 Cementerios** — uno en la esquina de cada jugador. Toca para ver el descarte.
+- **📱 Móvil** — todo entra en pantalla hasta 320px de ancho. Sin scroll lateral.
+
+> **Balance:** `KING_ATK` es ajustable desde la consola (`KING_ATK=2`) para probar.
+> A 3 el bot deja ~50% de partidas sin resolver en 60 turnos; a 2 baja a ~28%.
+> Ver "Notas de balance" abajo.
 
 ## Quick Start
 
@@ -55,6 +69,37 @@
 - `README.md` — This file
 
 No dependencies, no build step. Just open in browser.
+
+## Notas de balance (medido con el simulador, v0.4)
+
+Lotes de 120 partidas bot vs bot, Onslaught vs Gravebound, variando `KING_ATK`:
+
+| KING_ATK | Gana P1 | Gana P2 | Sin resolver (60 turnos) |
+|---------:|--------:|--------:|-------------------------:|
+| 0 (v0.3) |      73 |      42 |                    5 (4%) |
+| 1        |      50 |      48 |                  22 (18%) |
+| 2        |      46 |      41 |                  33 (28%) |
+| **3**    |  **32** |  **24** |              **64 (53%)** |
+| 4        |      20 |      17 |                  83 (69%) |
+
+Dos lecturas:
+
+1. **El Rey defensor arregla la ventaja del que empieza.** En v0.3 el jugador 1 ganaba
+   el 63% de las partidas. Con el Rey defendiéndose queda casi 50/50.
+2. **A 3 de ataque cuesta mucho cerrar.** Cuántas Units de cada mazo sobreviven el golpe
+   y por tanto pueden ganar la partida:
+
+   | Mazo | Pueden cerrar | No pueden |
+   |------|--------------:|----------:|
+   | ONSLAUGHT  |  6 |  17 |
+   | GRAVEBOUND | 12 |  10 |
+   | AWAKENING  | 14 |  10 |
+
+   Onslaught es el mazo agresivo y solo 6 de sus 23 Units pueden rematar — su plan
+   entero (unidades baratas y rápidas) deja de poder ganar. Por eso sus duelos se
+   estancan (46% sin resolver contra Gravebound).
+
+Para probar otro valor, abre la consola del navegador y escribe `KING_ATK=2`.
 
 ---
 
