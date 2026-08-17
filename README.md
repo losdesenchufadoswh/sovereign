@@ -4,17 +4,15 @@
 
 ## Novedades v0.4
 
-- **👑 El Rey se defiende** — 3 ATK, sin HP. Golpea a quien intente entrar en su casilla:
-  si la Unit queda a 0 HP, el asalto se repele. Solo entra quien sobreviva al golpe.
-  Defenderse lo revela.
+- **👑 El Rey ataca** — 3 ATK y **sin HP**. No aguanta nada: si una Unit enemiga llega a su
+  casilla, pierdes en el acto. Pero por turno puede **atacar** a una Unit enemiga adyacente
+  (3 de daño) sin abandonar su casilla — mata sin ocupar el tile del muerto. Atacar lo revela.
 - **👑 El Rey se desplaza** — 1 casilla a izquierda o derecha por turno, sin salir nunca
-  de su fila de Base. Toca su casilla para seleccionarlo.
+  de su fila de Base. Atacar y moverse son independientes: puede hacer las dos en el mismo turno.
 - **🪦 Cementerios** — uno en la esquina de cada jugador. Toca para ver el descarte.
 - **📱 Móvil** — todo entra en pantalla hasta 320px de ancho. Sin scroll lateral.
 
-> **Balance:** `KING_ATK` es ajustable desde la consola (`KING_ATK=2`) para probar.
-> A 3 el bot deja ~50% de partidas sin resolver en 60 turnos; a 2 baja a ~28%.
-> Ver "Notas de balance" abajo.
+> `KING_ATK` es ajustable desde la consola del navegador (`KING_ATK=2`) para balancear.
 
 ## Quick Start
 
@@ -72,32 +70,36 @@ No dependencies, no build step. Just open in browser.
 
 ## Notas de balance (medido con el simulador, v0.4)
 
-Lotes de 120 partidas bot vs bot, Onslaught vs Gravebound, variando `KING_ATK`:
+Round-robin completo bot vs bot: cada par jugado por ambos lados, 80 partidas por lado.
 
-| KING_ATK | Gana P1 | Gana P2 | Sin resolver (60 turnos) |
-|---------:|--------:|--------:|-------------------------:|
-| 0 (v0.3) |      73 |      42 |                    5 (4%) |
-| 1        |      50 |      48 |                  22 (18%) |
-| 2        |      46 |      41 |                  33 (28%) |
-| **3**    |  **32** |  **24** |              **64 (53%)** |
-| 4        |      20 |      17 |                  83 (69%) |
+| Mazo | Victorias | Partidas decididas | Winrate |
+|------|----------:|-------------------:|--------:|
+| **ONSLAUGHT**  | 231 | 296 | **78.0%** |
+| AWAKENING      | 114 | 303 | 37.6% |
+| GRAVEBOUND     |  94 | 279 | 33.7% |
 
-Dos lecturas:
+**Onslaught está sobrecargado.** Gana ~78% contra cualquiera, y lo hace juegue de
+primero o de segundo — no es ventaja de turno:
 
-1. **El Rey defensor arregla la ventaja del que empieza.** En v0.3 el jugador 1 ganaba
-   el 63% de las partidas. Con el Rey defendiéndose queda casi 50/50.
-2. **A 3 de ataque cuesta mucho cerrar.** Cuántas Units de cada mazo sobreviven el golpe
-   y por tanto pueden ganar la partida:
+| Duelo | Gana P1 | Gana P2 |
+|-------|--------:|--------:|
+| Onslaught (P1) vs Gravebound (P2) | 75 | 22 |
+| Gravebound (P1) vs Onslaught (P2) | 26 | 71 |
 
-   | Mazo | Pueden cerrar | No pueden |
-   |------|--------------:|----------:|
-   | ONSLAUGHT  |  6 |  17 |
-   | GRAVEBOUND | 12 |  10 |
-   | AWAKENING  | 14 |  10 |
+Onslaught gana en las dos direcciones. El orden de turno en cambio está sano: el
+espejo Awakening vs Awakening da **55 / 50**, así que el 🪙 Mana Token compensa bien
+al segundo jugador.
 
-   Onslaught es el mazo agresivo y solo 6 de sus 23 Units pueden rematar — su plan
-   entero (unidades baratas y rápidas) deja de poder ganar. Por eso sus duelos se
-   estancan (46% sin resolver contra Gravebound).
+Efecto del ataque del Rey sobre la duración (Onslaught vs Gravebound, 120 partidas):
+
+| KING_ATK | Sin resolver a 60 turnos | Turno medio |
+|---------:|-------------------------:|------------:|
+| 0        |                    2 (2%) | 17.3 |
+| 2        |                  15 (13%) | 17.9 |
+| **3**    |              **17 (14%)** | 17.1 |
+| 4        |                  23 (19%) | 17.7 |
+
+El Rey atacante frena algo el remate pero no estanca la partida. A 3 está bien.
 
 Para probar otro valor, abre la consola del navegador y escribe `KING_ATK=2`.
 

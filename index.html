@@ -314,7 +314,7 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);co
       <div class="panel" style="flex:none">
         <div class="ptitle">Leyenda</div>
         <div class="leg"><div class="legicon kg">👑</div>
-          <div class="legtxt"><b>Rey</b><span>3 ATK, sin HP. Repele a quien no sobreviva. Se mueve 1 casilla lateral en su Base</span></div></div>
+          <div class="legtxt"><b>Rey</b><span>3 ATK, sin HP. Ataca a un adyacente sin ocupar su tile. Se mueve 1 casilla lateral en su Base</span></div></div>
         <div class="leg"><div class="legicon kg">🪦</div>
           <div class="legtxt"><b>Cementerio</b><span>Toca la esquina para ver el descarte</span></div></div>
         <div class="leg"><div class="legicon mt">⛰️</div>
@@ -533,7 +533,7 @@ function newState(opts){
       id:i, name:i===0?'Player 1':'Player 2', mode:opts.mode[i],
       deck:[], hand:[], discard:[],
       pool:{R:0,B:0,G:0}, av:{R:0,B:0,G:0}, uni:0, burned:false, field:null, exhaust:0,
-      king:{col:null, revealed:false, used:false, moved:false},
+      king:{col:null, revealed:false, used:false, moved:false, attacked:false},
       extraMoves:0, manaToken: i===1, deployedCols:[], wildBurn:0,
       deckIdx:opts.decks[i], deckName:DECKS[opts.decks[i]].name, color:DECKS[opts.decks[i]].color, ms:0
     })),
@@ -667,6 +667,29 @@ function moveKing(pid,c){
   log(`👑 El Rey de ${p.name} se desplaza a ${COLS[c]}${br+1}`,p.id);
   S_.sel=null; S_.moveMap=null; if(!HEADLESS) render();
 }
+/* ---- Rey: ataca a una Unit enemiga adyacente sin moverse de su tile ---- */
+function kingAttacks(pid){
+  const p=P(pid), br=baseRow(pid), out=[];
+  if(p.king.col===null || p.king.attacked) return out;
+  for(const [dr,dc] of DIRS4){
+    const r=br+dr, c=p.king.col+dc;
+    if(!inB(r,c)) continue;
+    const t=tile(r,c);
+    if(t.unit && t.unit.owner!==pid) out.push({r,c});
+  }
+  return out;
+}
+function kingAttack(pid,r,c){
+  const p=P(pid);
+  if(!kingAttacks(pid).some(m=>m.r===r&&m.c===c)) return;
+  const t=tile(r,c).unit; if(!t) return;
+  p.king.attacked=true;
+  if(!p.king.revealed){ p.king.revealed=true;
+    log(`👑 <b>REVEAL</b> — el Rey de ${p.name} ataca desde ${COLS[p.king.col]}${baseRow(pid)+1}`); }
+  log(`👑 El Rey de ${p.name} ataca a ${t.name} (${KING_ATK} daño) sin abandonar su tile`,p.id);
+  damage(t,KING_ATK,'Rey');
+  S_.sel=null; S_.moveMap=null; if(!HEADLESS) render();
+}
 /* Dijkstra multi-origen ignorando Units (para heurística del bot) */
 function distField(targets, flying){
   const d={}; const q=[];
@@ -694,7 +717,8 @@ function startTurn(){
   allUnits().forEach(({u})=>{ u.prevent=0;
     if(u.owner===p.id){ u.moved=false; u.summoned=false; u.extraMove=false;
       u.necroUsed=false; u.collectorUsed=false; u.shamanUsed=false; } });
-  p.burned=false; p.extraMoves=0; p.king.used=false; p.king.moved=false; p.uni=0; p.wildBurn=0;
+  p.burned=false; p.extraMoves=0; p.king.used=false; p.king.moved=false; p.king.attacked=false;
+  p.uni=0; p.wildBurn=0;
   p.av={R:p.pool.R,B:p.pool.B,G:p.pool.G};
   if(p.exhaust>0){
     let n=p.exhaust;
@@ -881,19 +905,9 @@ function doMove(u,dest,mm){
   if(u.tags.includes('charger')) u.chargerUsed=true;
 
   if(isCap){
-    const kp=kingAt(dest.r,dest.c);
-    /* el Rey se defiende: pega primero. Si mata al asaltante, el asalto se repele */
-    if(!kp.king.revealed){ kp.king.revealed=true;
-      log(`👑 <b>REVEAL</b> — el Rey de ${kp.name} sale a defenderse en ${COLS[dest.c]}${dest.r+1}`); }
-    log(`👑 El Rey de ${kp.name} se defiende con ${KING_ATK} ATK contra ${u.name} (${u.hp} HP)`,kp.id);
-    damage(u,KING_ATK,'Rey');
-    if(u.hp<=0){
-      log(`🛡️ <b>Asalto repelido</b> — el Rey de ${kp.name} resiste`,kp.id);
-      S_.sel=null; S_.moveMap=null; if(!HEADLESS) render();
-      return;
-    }
+    /* el Rey no tiene HP: quien llega a su tile gana, sin más */
     S_.board[from.r][from.c].unit=null; S_.board[dest.r][dest.c].unit=u;
-    endGame(u.owner,`${u.name} sobrevivió al Rey y entró en su tile`); return;
+    endGame(u.owner,`${u.name} entró al tile del Rey`); return;
   }
   if(isAtk){ initiateCombat(u,tile(dest.r,dest.c).unit,from,dest,info.cost); return; }
   S_.board[from.r][from.c].unit=null; S_.board[dest.r][dest.c].unit=u;
@@ -1164,9 +1178,7 @@ function botBestMove(pid,ctx){
   allUnits().forEach(({u,r,c})=>{
     if(u.owner!==pid||!canMove(u)) return;
     const mm=computeMoves(u); if(!mm) return;
-    /* el Rey pega KING_ATK: solo asalta quien sobreviva al golpe */
-    for(const m of Object.values(mm.capture)) { if(u.hp<=KING_ATK) continue;
-      const s=99999; if(!best||s>best.s) best={s,u,dest:m,mm}; }
+    for(const m of Object.values(mm.capture)) { const s=99999; if(!best||s>best.s) best={s,u,dest:m,mm}; }
     for(const m of Object.values(mm.attack)) { const s=scoreAttack(u,m,m.cost,ctx); if(!best||s>best.s) best={s,u,dest:m,mm}; }
     for(const m of Object.values(mm.move))   { const s=scoreMove(u,m,ctx);        if(!best||s>best.s) best={s,u,dest:m,mm}; }
   });
@@ -1347,13 +1359,23 @@ function botPlayCard(pid,ctx){
   }
   return false;
 }
-/* el Rey esquiva: si alguien que sobrevive su golpe puede alcanzar su casilla, se corre al lado */
+/* el Rey dispara a lo que tenga pegado, priorizando lo que pueda rematarlo o lo más valioso */
+function botKingAttack(pid){
+  const opts=kingAttacks(pid); if(!opts.length) return false;
+  const score=m=>{
+    const u=tile(m.r,m.c).unit;
+    return (u.hp<=KING_ATK?100:0) + unitValue(u);   // rematar vale más que arañar
+  };
+  opts.sort((a,b)=>score(b)-score(a));
+  kingAttack(pid,opts[0].r,opts[0].c); return true;
+}
+/* el Rey esquiva: si alguien puede alcanzar su casilla, se corre al lado */
 function botMoveKing(pid){
   const p=P(pid), br=baseRow(pid);
   const opts=kingMoves(pid); if(!opts.length) return false;
   const maps=[];
   allUnits().forEach(x=>{
-    if(x.u.owner===pid || x.u.hp<=KING_ATK) return;
+    if(x.u.owner===pid) return;
     const mm=computeMoves(x.u); if(mm) maps.push(mm);
   });
   if(!maps.length) return false;
@@ -1366,6 +1388,7 @@ function botMoveKing(pid){
 function botAct(){
   const pid=S_.cur, p=P(pid);
   if(S_.winner!==null) return false;
+  if(botKingAttack(pid)) return true;
   if(botMoveKing(pid)) return true;
   if(botBurn(p)) return true;
   const ctx=botCtx(pid);
@@ -1693,8 +1716,11 @@ function clickTile(r,c){
     const k=K(r,c);
     if(S_.moveMap.move[k]||S_.moveMap.attack[k]||S_.moveMap.capture[k]) return doMove(S_.sel.unit,{r,c},S_.moveMap);
   }
-  /* Rey seleccionado: toca una casilla contigua de tu Base para desplazarlo */
-  if(S_.sel&&S_.sel.type==='king'&&kingMoves(S_.cur).some(m=>m.r===r&&m.c===c)) return moveKing(S_.cur,c);
+  /* Rey seleccionado: casilla contigua libre = desplazarlo · Unit enemiga adyacente = atacarla */
+  if(S_.sel&&S_.sel.type==='king'){
+    if(kingMoves(S_.cur).some(m=>m.r===r&&m.c===c)) return moveKing(S_.cur,c);
+    if(kingAttacks(S_.cur).some(m=>m.r===r&&m.c===c)) return kingAttack(S_.cur,r,c);
+  }
   const u=tile(r,c).unit;
   if(u&&u.owner===S_.cur){
     if(S_.sel&&S_.sel.unit===u){ clearSel(); render(); return; }
@@ -1757,11 +1783,12 @@ function renderAbilities(){
   }
 }
 const RULES_HTML=`
-  <b>Victoria:</b> entra con una Unit al tile del Rey enemigo — pero el Rey se defiende.<br>
-  <b>👑 El Rey:</b> ${KING_ATK} ATK y sin HP. Golpea a quien intente entrar en su tile: si la Unit
-  queda a 0 HP, el asalto se repele. Solo entra quien sobreviva. Además puede desplazarse
-  <u>1 casilla a izquierda o derecha</u> por turno, sin salir nunca de su fila de Base.
-  Defenderse lo revela.<br>
+  <b>Victoria:</b> entra con una Unit al tile del Rey enemigo.<br>
+  <b>👑 El Rey:</b> ${KING_ATK} ATK y <u>sin HP</u> — no aguanta nada: si una Unit enemiga llega
+  a su tile, pierdes en el acto. Por turno puede hacer dos cosas, una vez cada una:
+  <b>atacar</b> a una Unit enemiga adyacente (${KING_ATK} de daño, y <u>no ocupa</u> el tile del que mata)
+  y <b>desplazarse</b> 1 casilla a izquierda o derecha sin salir de su fila de Base.
+  Atacar lo revela.<br>
   <b>Movimiento:</b> gratis. 1 movimiento por Unit por turno; MOV = distancia. Entrar en combate lo termina.<br>
   <b>Maná:</b> quema 1 carta por turno → +1 maná permanente de su color.<br>
   <b>⛰️ Montaña:</b> Ground no entra ni atraviesa. <b>🌊 Río:</b> entrar cuesta 2 MOV; salir cuesta 1.<br>
@@ -1844,6 +1871,7 @@ function tileEl(r,c){
   if(S_.sel&&S_.sel.type==='king'&&S_.phase==='play'){
     if(k&&k.id===S_.cur) d.classList.add('sel');
     if(kingMoves(S_.cur).some(m=>m.r===r&&m.c===c)) d.classList.add('reach');
+    if(kingAttacks(S_.cur).some(m=>m.r===r&&m.c===c)) d.classList.add('attack');
   }
   if(S_.pendingCard){
     const pc=S_.pendingCard;
@@ -1943,10 +1971,12 @@ function renderHint(){
     return;
   }
   if(S_.sel&&S_.sel.type==='king'){
-    const n=kingMoves(p.id).length;
-    if(p.king.moved) hint.innerHTML=`👑 <b>Tu Rey</b> ${KING_ATK} ATK · ya se desplazó este turno`;
-    else if(!n) hint.innerHTML=`👑 <b>Tu Rey</b> ${KING_ATK} ATK · sin casillas libres a los lados`;
-    else hint.innerHTML=`👑 <b>Tu Rey</b> ${KING_ATK} ATK · toca una casilla marcada para desplazarlo`;
+    const mv=kingMoves(p.id).length, at=kingAttacks(p.id).length, opt=[];
+    if(at) opt.push('🔴 ataca a un enemigo adyacente');
+    if(mv) opt.push('🟢 se desplaza 1 casilla');
+    if(p.king.attacked) opt.push('<span style="opacity:.6">ya atacó</span>');
+    if(p.king.moved) opt.push('<span style="opacity:.6">ya se desplazó</span>');
+    hint.innerHTML=`👑 <b>Tu Rey</b> ${KING_ATK} ATK · sin HP — ${opt.length?opt.join(' · '):'nada que hacer este turno'}`;
     return;
   }
   if(S_.sel&&S_.sel.type==='unit'){
