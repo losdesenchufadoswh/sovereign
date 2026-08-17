@@ -18,8 +18,10 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);co
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:14px;
   overscroll-behavior:none;touch-action:manipulation}
 .serif{font-family:Georgia,"Times New Roman",serif}
+
 .screen{height:100dvh;display:flex;flex-direction:column;overflow:hidden;
   padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+
 .topbar{flex:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;
   padding:5px 8px;background:linear-gradient(180deg,#0c1116,#080b0e);border-bottom:1px solid var(--line)}
 .pside{display:flex;align-items:center;gap:6px;min-width:0}
@@ -50,10 +52,12 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);co
 .pside.on.G:after{background:linear-gradient(90deg,transparent,var(--grnglow),transparent)}
 .pside.on.R:after{background:linear-gradient(90deg,transparent,var(--redglow),transparent)}
 .pside.on.B:after{background:linear-gradient(90deg,transparent,var(--blkglow),transparent)}
+
 .stage{flex:1;min-height:0;display:flex;gap:8px;padding:6px 8px;align-items:stretch;justify-content:center}
 .rail{display:none;flex:none;width:186px;min-height:0;overflow:hidden;flex-direction:column;gap:7px}
 @media(min-width:940px){ .rail{display:flex} }
 .boardarea{flex:1;min-width:0;min-height:0;display:grid;place-items:center}
+
 .boardbox{background:linear-gradient(180deg,#0e141a,#0a0f14);border:1px solid var(--line);
   border-radius:10px;padding:6px;display:grid;
   grid-template-columns:var(--lbl) repeat(5,var(--ts));
@@ -100,6 +104,7 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);co
 .hatchbadge{position:absolute;bottom:-2px;right:-2px;background:#0a0d10;border:1px solid var(--gold);
   border-radius:50%;width:calc(var(--ts)*.34);height:calc(var(--ts)*.34);display:grid;place-items:center;
   font-size:calc(var(--ts)*.2);font-weight:700;color:var(--gold-bright)}
+
 .dock{flex:none;background:linear-gradient(180deg,#0b1015,#080b0e);border-top:1px solid var(--line);
   padding:5px 8px 7px}
 .dockbar{display:flex;align-items:center;gap:6px;margin-bottom:4px;overflow-x:auto;scrollbar-width:none}
@@ -124,6 +129,7 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);co
   background:rgba(0,0,0,.4);border-radius:4px;padding:1px 0}
 .cstats .a{color:#ffcf7a} .cstats .h{color:#7ce87c} .cstats .m{color:#8fd0ff}
 .cstats .sep{color:var(--dim);font-weight:400}
+
 .popscrim{position:fixed;inset:0;z-index:55;display:none}
 .popscrim.show{display:block}
 .cardpop{position:fixed;z-index:60;left:50%;bottom:0;transform:translate(-50%,20px);
@@ -163,6 +169,7 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);co
 .mcell.ok{background:rgba(63,145,66,.55);border-color:var(--grnglow)}
 .mcell.atk{background:rgba(192,57,43,.55);border-color:var(--redglow)}
 .mcell.self{background:#1b232c;border-color:var(--gold);display:grid;place-items:center;font-size:10px}
+
 .btn{border:1px solid var(--line2);background:var(--panel2);color:var(--txt);border-radius:7px;
   padding:7px 11px;font-size:12px;cursor:pointer;font-family:inherit;transition:all .1s;white-space:nowrap}
 .btn:active{transform:scale(.96)}
@@ -179,6 +186,7 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);co
 .chip.on{border-color:var(--gold);color:var(--gold-bright)}
 .hint{font-size:10px;color:var(--dim);line-height:1.3;white-space:nowrap;overflow:hidden;
   text-overflow:ellipsis}
+
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px;
   min-height:0;overflow:hidden;display:flex;flex-direction:column}
 .ptitle{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);
@@ -203,6 +211,7 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);co
 #log b{color:var(--txt)}
 .rules{font-size:10.5px;line-height:1.6;color:var(--dim)}
 .rules b{color:var(--gold-dim)}
+
 .overlay{position:fixed;inset:0;background:rgba(4,6,9,.9);backdrop-filter:blur(7px);z-index:100;
   display:grid;place-items:center;padding:14px}
 .overlay.hide{display:none}
@@ -212,6 +221,7 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);co
 .modal p{font-size:12px;line-height:1.55;color:var(--dim);margin:6px 0}
 .gameover{text-align:center}
 .gameover .big{font-family:Georgia,serif;font-size:26px;color:var(--gold);letter-spacing:.09em;margin:7px 0}
+/* ---- pantallas bajas / landscape móvil: compacta el dock ---- */
 @media(max-height:560px){
   .topbar{padding:3px 6px}
   .crest{width:24px;height:24px;font-size:12px}
@@ -234,7 +244,9 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);co
 </style>
 </head>
 <body>
+
 <div class="screen">
+
   <div class="topbar">
     <div class="pside" id="side0">
       <div class="crest G" id="crest0">🌿</div>
@@ -255,6 +267,7 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);co
       <div class="crest R" id="crest1">🔥</div>
     </div>
   </div>
+
   <div class="stage">
     <div class="rail" id="railL">
       <div class="panel" style="flex:none">
@@ -275,9 +288,11 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);co
         <div id="log"></div>
       </div>
     </div>
+
     <div class="boardarea" id="boardarea">
       <div class="boardbox" id="boardbox"></div>
     </div>
+
     <div class="rail" id="railR">
       <div class="panel" style="flex:none">
         <div class="ptitle">Fields en juego</div>
@@ -289,6 +304,7 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);co
       </div>
     </div>
   </div>
+
   <div class="dock">
     <div class="dockbar">
       <div class="rowflex" id="manabar" style="flex:none"></div>
@@ -302,10 +318,1804 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);co
     <div class="hint" id="hint">—</div>
     <div class="handscroll" id="hand" style="margin-top:4px"></div>
   </div>
+
 </div>
+
 <div class="popscrim" id="popscrim"></div>
 <div class="cardpop" id="cardpop"><div id="detail"></div></div>
 <div class="overlay hide" id="overlay"><div class="modal" id="modal"></div></div>
-<script src="https://raw.githubusercontent.com/losdesenchufadoswh/sovereign/main/game.js"></script>
+
+<script>
+'use strict';
+/* ============================================================
+   SOVEREIGN — Alpha v0.2
+   Cambios: movimiento gratis · River 2 MOV · 3 terrenos ·
+   Red King +1 MOV · Black King ⚫2 · Mana Token
+   Extras: bots, cronómetro, simulación por lotes
+   ============================================================ */
+
+const COLS = ['A','B','C','D','E'];
+const NR = 7, NC = 5;
+const baseRow = p => p === 0 ? 0 : 6;
+const territoryOf = r => r <= 2 ? 0 : (r >= 4 ? 1 : null);
+const COLORNAME = { R:'🔴', B:'⚫', G:'🟢' };
+const FIELDNAME = { burn:'🔥 Burning Lands', decay:'☠️ Decay', grow:'🌿 Living Earth' };
+const VERSION = 'Alpha v0.3';
+
+let HEADLESS = false;
+let SPEED = 520;
+
+/* ---------------- CARTAS ---------------- */
+const U = (o) => Object.assign({ type:'unit', mov:1, tags:[], text:'—' }, o);
+const S = (o) => Object.assign({ tags:[], text:'', glyph:'✦' }, o);
+
+const DB = {
+  /* --- RED units --- */
+  ash_runner:      U({name:'Ash Runner',color:'R',cost:1,rar:'C',atk:2,hp:1,mov:2,glyph:'🏃'}),
+  ember_hound:     U({name:'Ember Hound',color:'R',cost:1,rar:'C',atk:1,hp:2,mov:2,glyph:'🐕',tags:['hound'],
+                      text:'Si recorrió 2+ tiles al atacar: +1 ATK'}),
+  iron_raider:     U({name:'Iron Raider',color:'R',cost:2,rar:'C',atk:3,hp:3,mov:1,glyph:'🪓'}),
+  skyhunter:       U({name:'Skyhunter',color:'R',cost:2,rar:'U',atk:2,hp:3,mov:1,glyph:'🏹',tags:['antiair'],text:'Anti-Air'}),
+  war_beast:       U({name:'War Beast',color:'R',cost:3,rar:'U',atk:4,hp:4,mov:2,glyph:'🐗'}),
+  flame_berserker: U({name:'Flame Berserker',color:'R',cost:3,rar:'R',atk:5,hp:3,mov:1,glyph:'🔥',tags:['berserker'],
+                      text:'Herido: +1 ATK'}),
+  infernal_charger:U({name:'Infernal Charger',color:'R',cost:4,rar:'R',atk:5,hp:5,mov:2,glyph:'🐎',tags:['charger'],
+                      text:'Su primer movimiento: +2 MOV'}),
+  crimson_titan:   U({name:'Crimson Titan',color:'R',cost:6,rar:'M',atk:7,hp:8,mov:1,glyph:'🗿',tags:['titanheal'],
+                      text:'Al ganar combate: Heal 2'}),
+  /* --- RED spells --- */
+  bloodrush:  S({glyph:'🩸',name:'Bloodrush',type:'fast',color:'R',cost:1,rar:'C',eff:'buffAtk',val:2,tgt:'ally',ctgt:'self',
+                 text:'+2 ATK durante este combate'}),
+  adrenaline: S({glyph:'⚡',name:'Adrenaline',type:'fast',color:'R',cost:1,rar:'U',eff:'buffMov',val:1,tgt:'ally',ctgt:'self',
+                 text:'+1 MOV este turno'}),
+  scorch:     S({glyph:'🔥',name:'Scorch',type:'slow',color:'R',cost:2,rar:'U',eff:'dmg',val:2,tgt:'any',text:'2 daño a una Unit'}),
+  breakthrough:S({glyph:'💨',name:'Breakthrough',type:'slow',color:'R',cost:2,rar:'R',eff:'extraMove',tgt:'ally',
+                 text:'Una Unit aliada realiza un movimiento adicional este turno'}),
+  fireball:   S({glyph:'☄️',name:'Fireball',type:'slow',color:'R',cost:3,rar:'R',eff:'dmg',val:3,tgt:'any',text:'3 daño a una Unit'}),
+  final_assault:S({glyph:'⚔️',name:'Final Assault',type:'slow',color:'R',cost:4,rar:'M',eff:'extraMoves3',tgt:null,
+                 text:'Hasta 3 movimientos adicionales para tus Units este turno'}),
+  burning_lands:S({glyph:'🌋',name:'Burning Lands',type:'field',color:'R',cost:2,rar:'R',field:'burn',
+                 text:'Al inicio de tu turno, TODAS las Units en tu territorio reciben 1 daño'}),
+
+  /* --- BLACK units --- */
+  boneguard:     U({name:'Boneguard',color:'B',cost:1,rar:'C',atk:1,hp:3,mov:1,glyph:'💀'}),
+  grave_soldier: U({name:'Grave Soldier',color:'B',cost:2,rar:'C',atk:2,hp:4,mov:1,glyph:'🪦'}),
+  crypt_archer:  U({name:'Crypt Archer',color:'B',cost:2,rar:'U',atk:2,hp:3,mov:1,glyph:'🏹',tags:['antiair'],text:'Anti-Air'}),
+  carrion_ghoul: U({name:'Carrion Ghoul',color:'B',cost:2,rar:'U',atk:3,hp:2,mov:1,glyph:'🧟',tags:['ghoul'],
+                    text:'+1 ATK vs Unit herida'}),
+  black_knight:  U({name:'Black Knight',color:'B',cost:3,rar:'R',atk:3,hp:6,mov:1,glyph:'⚔️'}),
+  soul_collector:U({name:'Soul Collector',color:'B',cost:3,rar:'R',atk:3,hp:4,mov:1,glyph:'🕯️',tags:['collector'],
+                    text:'Primera muerte de Skeleton por turno: Heal 1'}),
+  grave_warden:  U({name:'Grave Warden',color:'B',cost:4,rar:'R',atk:4,hp:7,mov:1,glyph:'🛡️',
+                    text:'Los enemigos no atraviesan su tile'}),
+  necromancer:   U({name:'Necromancer',color:'B',cost:4,rar:'M',atk:2,hp:5,mov:1,glyph:'🧙',tags:['necro'],
+                    text:'⚫1: Skeleton en tu Base. 1 vez por turno'}),
+  death_titan:   U({name:'Death Titan',color:'B',cost:6,rar:'M',atk:6,hp:9,mov:1,glyph:'☠️',tags:['exile'],
+                    text:'Al ganar combate: destierra al enemigo'}),
+  skeleton:      U({name:'Skeleton',color:'B',cost:0,rar:'T',atk:1,hp:1,mov:1,glyph:'🦴',tags:['skeleton'],token:true,text:'Token'}),
+  /* --- BLACK spells --- */
+  wither:      S({glyph:'🥀',name:'Wither',type:'fast',color:'B',cost:1,rar:'C',eff:'buffAtk',val:-2,tgt:'enemy',ctgt:'enemy',
+                  text:'-2 ATK a una Unit enemiga en este combate'}),
+  deaths_grasp:S({glyph:'🖐️',name:"Death's Grasp",type:'fast',color:'B',cost:1,rar:'R',eff:'grasp',tgt:'enemy',ctgt:'enemy',
+                  text:'-1 ATK y -1 MOV a una Unit enemiga este turno'}),
+  open_grave:  S({glyph:'⚰️',name:'Open Grave',type:'slow',color:'B',cost:2,rar:'U',eff:'skeletons2',tgt:null,
+                  text:'Crea 2 Skeletons 1/1/1 en tu Base'}),
+  execution:   S({glyph:'🪓',name:'Execution',type:'slow',color:'B',cost:2,rar:'R',eff:'dmg',val:3,tgt:'wounded',
+                  text:'3 daño a una Unit enemiga HERIDA'}),
+  reclaim:     S({glyph:'♻️',name:'Reclaim',type:'slow',color:'B',cost:2,rar:'R',eff:'reclaim',tgt:null,
+                  text:'Devuelve a tu mano una Unit Black de coste ≤2 del descarte'}),
+  soul_tax:    S({glyph:'⛓️',name:'Soul Tax',type:'slow',color:'B',cost:2,rar:'R',eff:'root',tgt:'enemy',
+                  text:'Esa Unit enemiga no puede moverse en su próximo turno'}),
+  decay:       S({glyph:'☠️',name:'Decay',type:'field',color:'B',cost:2,rar:'U',field:'decay',
+                  text:'Las Units enemigas en tu territorio tienen -1 ATK'}),
+
+  /* --- GREEN units --- */
+  moss_cub:       U({name:'Moss Cub',color:'G',cost:1,rar:'C',atk:1,hp:3,mov:1,glyph:'🌿'}),
+  thorn_beast:    U({name:'Thorn Beast',color:'G',cost:2,rar:'C',atk:2,hp:4,mov:1,glyph:'🦔'}),
+  river_stag:     U({name:'River Stag',color:'G',cost:2,rar:'U',atk:2,hp:3,mov:2,glyph:'🦌',tags:['riverwalk'],
+                     text:'Entrar a River le cuesta solo 1 MOV'}),
+  canopy_hunter:  U({name:'Canopy Hunter',color:'G',cost:2,rar:'U',atk:2,hp:3,mov:1,glyph:'🏹',tags:['antiair'],text:'Anti-Air'}),
+  root_guardian:  U({name:'Root Guardian',color:'G',cost:3,rar:'R',atk:2,hp:6,mov:1,glyph:'🪵',tags:['rootg'],
+                     text:'Cuando recupera HP: +1 ATK hasta el final del turno'}),
+  verdant_shaman: U({name:'Verdant Shaman',color:'G',cost:3,rar:'R',atk:2,hp:4,mov:1,glyph:'🧝',tags:['shaman'],
+                     text:'1ª vez por turno que otra Unit aliada cura: cura 1 a esta Unit'}),
+  ancient_beast:  U({name:'Ancient Beast',color:'G',cost:4,rar:'R',atk:5,hp:6,mov:1,glyph:'🐗'}),
+  dragon_egg:     U({name:'Dragon Egg',color:'G',cost:5,rar:'R',atk:0,hp:7,mov:0,glyph:'🥚',tags:['egg'],
+                     text:'No se mueve ni combate. Hatch 3: al inicio de tu turno retira 1 contador. Al último → 🐉'}),
+  worldroot_titan:U({name:'Worldroot Titan',color:'G',cost:6,rar:'M',atk:7,hp:10,mov:1,glyph:'🌳',tags:['regrow'],
+                     text:'Al comienzo de tu turno recupera 2 HP'}),
+  skyhorn_ancient:U({name:'Skyhorn Ancient',color:'G',cost:6,rar:'M',atk:6,hp:7,mov:2,glyph:'🦅',tags:['flying'],text:'Flying'}),
+  ancient_dragon: U({name:'Ancient Dragon',color:'G',cost:0,rar:'T',atk:8,hp:10,mov:3,glyph:'🐉',
+                     tags:['flying','diagonal','allterrain'],token:true,
+                     text:'Token · Flying · mueve en diagonal · ignora Mountain y River'}),
+  /* --- GREEN spells --- */
+  regrowth:       S({glyph:'🌙',name:'Regrowth',type:'fast',color:'G',cost:1,rar:'C',eff:'heal',val:2,tgt:'ally',ctgt:'self',
+                     text:'Una Unit aliada recupera 2 HP'}),
+  natural_armor:  S({glyph:'🛡️',name:'Natural Armor',type:'fast',color:'G',cost:1,rar:'R',eff:'prevent',val:2,tgt:'ally',ctgt:'self',
+                     text:'Previene los próximos 2 daños a una Unit aliada en este combate'}),
+  wild_growth:    S({glyph:'🌳',name:'Wild Growth',type:'slow',color:'G',cost:1,rar:'U',eff:'wildgrowth',tgt:null,
+                     text:'Este turno puedes hacer un Burn adicional, pero debe ser una carta Green'}),
+  natures_calling:S({glyph:'🔍',name:"Nature's Calling",type:'slow',color:'G',cost:2,rar:'R',eff:'dig',tgt:null,
+                     text:'Mira las 5 primeras cartas de tu deck: añade una Unit Green a tu mano, mezcla el resto'}),
+  ancient_blessing:S({glyph:'✨',name:'Ancient Blessing',type:'slow',color:'G',cost:3,rar:'R',eff:'heal2x3',tgt:null,
+                     text:'Hasta 2 Units aliadas recuperan 3 HP cada una'}),
+  living_earth:   S({glyph:'🌱',name:'Living Earth',type:'field',color:'G',cost:3,rar:'U',field:'grow',
+                     text:'Al inicio de tu turno, cada Unit aliada en tu territorio recupera 1 HP'}),
+};
+
+const DECKS = [
+  { name:'ONSLAUGHT', color:'R', list:{
+      ash_runner:4, ember_hound:4, iron_raider:4, skyhunter:3, war_beast:3,
+      flame_berserker:2, infernal_charger:2, crimson_titan:1,
+      bloodrush:4, adrenaline:3,
+      scorch:3, breakthrough:2, fireball:2, final_assault:1,
+      burning_lands:2 } },
+  { name:'GRAVEBOUND', color:'B', list:{
+      boneguard:4, grave_soldier:4, crypt_archer:3, carrion_ghoul:3, black_knight:2,
+      soul_collector:2, grave_warden:2, necromancer:1, death_titan:1,
+      wither:4, deaths_grasp:2,
+      open_grave:3, execution:2, reclaim:2, soul_tax:2,
+      decay:3 } },
+  { name:'AWAKENING', color:'G', list:{
+      moss_cub:4, thorn_beast:4, river_stag:3, canopy_hunter:3,
+      root_guardian:2, verdant_shaman:2, ancient_beast:2, dragon_egg:2,
+      worldroot_titan:1, skyhorn_ancient:1,
+      regrowth:4, natural_armor:2,
+      wild_growth:3, natures_calling:2, ancient_blessing:2,
+      living_earth:3 } },
+];
+const KINGS = [
+  { label:'👑 War March', kind:'mov', color:'R', cost:1, text:'🔴1: una Unit aliada +1 MOV este turno' },
+  { label:'👑 Raise the Fallen', kind:'skeleton', color:'B', cost:2, text:'⚫2: Skeleton 1/1/1 en tu Base' },
+  { label:'👑 Renewal', kind:'heal', color:'G', cost:1, text:'🟢1: una Unit aliada recupera 2 HP' },
+];
+const kingOf = pid => KINGS[P(pid).deckIdx];
+const myKind = pid => KINGS[P(pid).deckIdx].kind;
+const TERRAIN_SETS = [
+  { key:'m2r', label:'⛰️🌊🌊', list:['mountain','river','river'] },
+];
+
+/* ---------------- ESTADO ---------------- */
+let S_ = null, uidC = 0, cidC = 0, clockTimer = null;
+let EGG_STATS = {played:0, hatched:0, hatchWins:0};
+let TUNE = {stay:16, slowGarr:16};
+
+function newState(opts){
+  return {
+    open:opts.open, phase:'setup', turn:1, cur:0, winner:null, viewer:0,
+    board: Array.from({length:NR},()=>Array.from({length:NC},()=>({terrain:null,unit:null}))),
+    decks: opts.decks.slice(),
+    players: [0,1].map(i=>({
+      id:i, name:i===0?'Player 1':'Player 2', mode:opts.mode[i],
+      deck:[], hand:[], discard:[],
+      pool:{R:0,B:0,G:0}, av:{R:0,B:0,G:0}, uni:0, burned:false, field:null, exhaust:0,
+      king:{col:null, revealed:false, used:false},
+      extraMoves:0, manaToken: i===1, deployedCols:[], wildBurn:0,
+      deckIdx:opts.decks[i], deckName:DECKS[opts.decks[i]].name, color:DECKS[opts.decks[i]].color, ms:0
+    })),
+    sel:null, moveMap:null, pendingCard:null, cw:null,
+    t0:0, turnT0:0, log:[]
+  };
+}
+function buildDeck(di){
+  const out=[];
+  for (const [k,n] of Object.entries(DECKS[di].list))
+    for (let j=0;j<n;j++) out.push({cid:'c'+(cidC++), key:k});
+  return shuffle(out);
+}
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];} return a; }
+const def = c => DB[c.key];
+
+/* ---------------- HELPERS ---------------- */
+const P = i => S_.players[i];
+const cp = () => S_.players[S_.cur];
+const opp = i => S_.players[1-i];
+const tile = (r,c) => S_.board[r][c];
+const inB = (r,c) => r>=0&&r<NR&&c>=0&&c<NC;
+const isBot = i => P(i).mode==='bot';
+const K = (r,c) => r+','+c;
+
+function log(msg, who){
+  if (HEADLESS) return;
+  S_.log.push({msg,who});
+  const el = document.getElementById('log'); if(!el) return;
+  const d=document.createElement('div');
+  d.className = who===undefined?'sys':('l'+who);
+  d.innerHTML = msg; el.appendChild(d); el.scrollTop = el.scrollHeight;
+}
+function kingAt(r,c){ for(const p of S_.players) if(p.king.col===c && baseRow(p.id)===r) return p; return null; }
+function findUnit(u){ for(let r=0;r<NR;r++) for(let c=0;c<NC;c++) if(S_.board[r][c].unit===u) return {r,c}; return null; }
+function allUnits(){ const a=[]; for(let r=0;r<NR;r++) for(let c=0;c<NC;c++){const u=S_.board[r][c].unit; if(u) a.push({u,r,c});} return a; }
+function makeUnit(key, owner){
+  const d=DB[key];
+  return { uid:'u'+(uidC++), key, owner, name:d.name, color:d.color, glyph:d.glyph,
+    atk:d.atk, hp:d.hp, maxHp:d.hp, mov:d.mov, tags:d.tags.slice(),
+    flying:d.tags.includes('flying'), antiair:d.tags.includes('antiair'), token:!!d.token,
+    summoned:true, moved:false, rooted:0, mods:{atk:0,mov:0},
+    extraMove:false, chargerUsed:false, necroUsed:false, collectorUsed:false,
+    shamanUsed:false, prevent:0,
+    hatch: d.tags.includes('egg') ? 3 : 0 };
+}
+function decayPen(u,r,c){ const o=opp(u.owner); return (o.field==='decay' && territoryOf(r)===o.id)?1:0; }
+function effAtk(u, ctx){
+  const pos=findUnit(u); if(!pos) return 0;
+  let a=u.atk+u.mods.atk;
+  if (u.tags.includes('berserker') && u.hp<u.maxHp) a+=1;
+  if (ctx){
+    if (u.tags.includes('ghoul') && ctx.target && ctx.target.hp<ctx.target.maxHp) a+=1;
+    if (u.tags.includes('hound') && ctx.attacking && ctx.pathCost>=2) a+=1;
+  }
+  a -= decayPen(u,pos.r,pos.c);
+  return Math.max(0,a);
+}
+function effMov(u){
+  let m = u.mov + u.mods.mov;
+  if (u.tags.includes('charger') && !u.chargerUsed) m += 2;
+  return Math.max(0,m);
+}
+function canMove(u){
+  if (u.tags.includes('egg')) return false;
+  if (u.summoned || u.rooted>0) return false;
+  if (!u.moved) return true;
+  return u.extraMove || P(u.owner).extraMoves>0;
+}
+/* ---- mana (uni = Mana Token universal) ---- */
+function canPay(p,col,n){ return p.av[col] + p.uni >= n; }
+function pay(p,col,n){ const f=Math.min(p.av[col],n); p.av[col]-=f; p.uni-=(n-f); }
+const totalMana = p => p.av.R + p.av.B + p.av.G + p.uni;
+
+/* ---------------- MOVIMIENTO ---------------- */
+function enterCost(u,r,c){
+  const t=tile(r,c);
+  if (u.flying || u.tags.includes('allterrain')) return 1;
+  if (t.terrain==='mountain') return Infinity;
+  if (t.terrain==='river') return u.tags.includes('riverwalk') ? 1 : 2;
+  return 1;
+}
+const DIRS4 = [[1,0],[-1,0],[0,1],[0,-1]];
+const DIRS8 = [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+const dirsFor = u => u.tags.includes('diagonal') ? DIRS8 : DIRS4;
+function computeMoves(u){
+  const pos=findUnit(u); if(!pos) return null;
+  const mov=effMov(u), dist={}, res={move:{},attack:{},capture:{}};
+  dist[K(pos.r,pos.c)]=0;
+  const q=[{r:pos.r,c:pos.c,d:0}];
+  const dirs=dirsFor(u);
+  while(q.length){
+    q.sort((a,b)=>a.d-b.d);
+    const cur=q.shift();
+    if (cur.d > (dist[K(cur.r,cur.c)] ?? Infinity)) continue;
+    for(const [dr,dc] of dirs){
+      const r=cur.r+dr, c=cur.c+dc; if(!inB(r,c)) continue;
+      const ec=enterCost(u,r,c); if(ec===Infinity) continue;
+      const nd=cur.d+ec; if(nd>mov) continue;
+      const t=tile(r,c), k=kingAt(r,c);
+      if (t.unit){
+        if (t.unit.owner===u.owner){
+          if (u.flying && nd<(dist[K(r,c)]??Infinity)){ dist[K(r,c)]=nd; q.push({r,c,d:nd}); }
+          continue;
+        }
+        const legal = u.flying ? true : (!t.unit.flying || u.antiair);
+        if (legal){ const pv=res.attack[K(r,c)]; if(!pv||nd<pv.cost) res.attack[K(r,c)]={r,c,cost:nd}; }
+        continue;
+      }
+      if (k){ if(k.id===u.owner) continue; res.capture[K(r,c)]={r,c,cost:nd}; continue; }
+      if (nd<(dist[K(r,c)]??Infinity)){ dist[K(r,c)]=nd; q.push({r,c,d:nd}); res.move[K(r,c)]={r,c,cost:nd}; }
+    }
+  }
+  return res;
+}
+/* Dijkstra multi-origen ignorando Units (para heurística del bot) */
+function distField(targets, flying){
+  const d={}; const q=[];
+  targets.forEach(t=>{ d[K(t.r,t.c)]=0; q.push({r:t.r,c:t.c,d:0}); });
+  while(q.length){
+    q.sort((a,b)=>a.d-b.d);
+    const cur=q.shift();
+    if(cur.d>(d[K(cur.r,cur.c)]??Infinity)) continue;
+    for(const [dr,dc] of [[1,0],[-1,0],[0,1],[0,-1]]){
+      const r=cur.r+dr,c=cur.c+dc; if(!inB(r,c)) continue;
+      const t=tile(r,c);
+      let ec = flying?1:(t.terrain==='mountain'?Infinity:(t.terrain==='river'?2:1));
+      if(ec===Infinity) continue;
+      const nd=cur.d+ec;
+      if(nd<(d[K(r,c)]??Infinity)){ d[K(r,c)]=nd; q.push({r,c,d:nd}); }
+    }
+  }
+  return d;
+}
+
+/* ---------------- FLUJO DE TURNO ---------------- */
+function startTurn(){
+  const p=cp();
+  allUnits().forEach(({u})=>{ u.mods={atk:0,mov:0}; });
+  allUnits().forEach(({u})=>{ u.prevent=0;
+    if(u.owner===p.id){ u.moved=false; u.summoned=false; u.extraMove=false;
+      u.necroUsed=false; u.collectorUsed=false; u.shamanUsed=false; } });
+  p.burned=false; p.extraMoves=0; p.king.used=false; p.uni=0; p.wildBurn=0;
+  p.av={R:p.pool.R,B:p.pool.B,G:p.pool.G};
+  if(p.exhaust>0){
+    let n=p.exhaust;
+    while(n>0 && totalMana(p)>0){
+      const k=['R','B','G'].sort((a,b)=>p.av[b]-p.av[a])[0];
+      if(p.av[k]>0) p.av[k]--; else p.uni--; n--; }
+    log(`<b>${p.name}</b> sufre Exhaustion ${p.exhaust} (−${p.exhaust} mana)`,p.id);
+  }
+  if(p.field==='burn'){
+    const hit=allUnits().filter(x=>territoryOf(x.r)===p.id);
+    if(hit.length) log(`🔥 Burning Lands: ${hit.length} Unit(s) reciben 1 daño`,p.id);
+    hit.forEach(x=>damage(x.u,1,'Burning Lands'));
+  }
+  if(p.field==='grow'){
+    allUnits().filter(x=>x.u.owner===p.id && territoryOf(x.r)===p.id)
+      .forEach(x=>heal(x.u,1,'Living Earth'));
+  }
+  allUnits().forEach(x=>{ if(x.u.owner===p.id && x.u.tags.includes('regrow')) heal(x.u,2,'Worldroot Titan'); });
+  /* --- HATCH --- */
+  allUnits().filter(x=>x.u.owner===p.id && x.u.tags.includes('egg')).forEach(x=>{
+    x.u.hatch--;
+    if(x.u.hatch>0){ log(`🥚 Dragon Egg: quedan ${x.u.hatch} Hatch Counter(s)`,p.id); return; }
+    S_.board[x.r][x.c].unit=null;
+    const drg=makeUnit('ancient_dragon',p.id);
+    drg.summoned=true;
+    S_.board[x.r][x.c].unit=drg;
+    S_.hatchedBy = p.id; EGG_STATS.hatched++;
+    log(`🐉 <b>HATCH</b> — el Ancient Dragon nace en ${COLS[x.c]}${x.r+1}`,p.id);
+  });
+  draw(p,1);
+  log(`— Turno ${S_.turn}: <b>${p.name}</b> (${p.deckName}) —`);
+  if (HEADLESS) return;
+  S_.turnT0 = Date.now();
+  S_.viewer = humanCount()===1 ? humanIndex() : S_.cur;
+  render();
+  if (isBot(p.id)) sched(botDrive, SPEED);
+}
+function draw(p,n){
+  for(let i=0;i<n;i++){
+    if(!p.deck.length){ p.exhaust++; log(`☠️ <b>${p.name}</b> sin deck → Exhaustion ${p.exhaust}`,p.id); continue; }
+    p.hand.push(p.deck.pop());
+  }
+}
+function endTurnCore(){
+  const p=cp();
+  allUnits().forEach(({u})=>{ if(u.owner===p.id && u.rooted>0) u.rooted--; });
+  if(!HEADLESS){ p.ms += Date.now()-S_.turnT0; }
+  S_.sel=null; S_.moveMap=null; S_.pendingCard=null;
+  S_.cur = 1-S_.cur;
+  if (S_.cur===0) S_.turn++;
+  if (HEADLESS){ startTurn(); return; }
+  if (!S_.open && humanCount()===2) passScreen(); else startTurn();
+}
+function endTurn(){
+  const p=cp();
+  if (p.hand.length>8){ if(isBot(p.id)) botDiscard(); else return openDiscardModal(p); }
+  endTurnCore();
+}
+const humanCount = () => S_.players.filter(p=>p.mode==='human').length;
+const humanIndex = () => S_.players.findIndex(p=>p.mode==='human');
+function sched(fn,ms){ if(HEADLESS) fn(); else clockSafe(()=>setTimeout(fn, ms===undefined?SPEED:ms)); }
+function clockSafe(f){ f(); }
+
+/* ---------------- DAÑO ---------------- */
+function damage(u,n,src){
+  if(u.prevent>0){ const abs=Math.min(u.prevent,n); u.prevent-=abs; n-=abs;
+    if(abs>0) log(`🛡️ Natural Armor absorbe ${abs} daño de ${u.name}`,u.owner); }
+  if(n<=0) return;
+  u.hp-=n; if(u.hp<=0) destroy(u,false,src);
+}
+/* heal con triggers Green */
+function heal(u,n,src){
+  if(!u||u.hp<=0) return 0;
+  const before=u.hp;
+  u.hp=Math.min(u.maxHp,u.hp+n);
+  const done=u.hp-before;
+  if(done<=0) return 0;
+  log(`🌿 ${u.name} recupera ${done} HP <span style="opacity:.6">(${src||''})</span>`,u.owner);
+  if(u.tags.includes('rootg')){ u.mods.atk+=1; log(`🪵 Root Guardian gana +1 ATK este turno`,u.owner); }
+  allUnits().forEach(x=>{
+    if(x.u!==u && x.u.owner===u.owner && x.u.tags.includes('shaman') && !x.u.shamanUsed){
+      x.u.shamanUsed=true;
+      const b=x.u.hp; x.u.hp=Math.min(x.u.maxHp,x.u.hp+1);
+      if(x.u.hp>b) log(`🧝 Verdant Shaman se cura 1 HP`,u.owner);
+    }
+  });
+  return done;
+}
+function destroy(u,exile,src){
+  const pos=findUnit(u); if(!pos) return;
+  S_.board[pos.r][pos.c].unit=null;
+  if(!u.token && !exile) P(u.owner).discard.push({cid:'c'+(cidC++),key:u.key});
+  log(`${exile?'⚱️ Desterrado':'💀 Muere'}: ${u.name} <span style="opacity:.6">(${src||''})</span>`,u.owner);
+  if(u.tags.includes('skeleton')){
+    allUnits().forEach(x=>{
+      if(x.u.owner===u.owner && x.u.tags.includes('collector') && !x.u.collectorUsed){
+        x.u.collectorUsed=true; x.u.hp=Math.min(x.u.maxHp,x.u.hp+1);
+        log(`🕯️ Soul Collector recupera 1 HP`,u.owner);
+      }
+    });
+  }
+}
+
+/* ---------------- COMBATE ---------------- */
+function retaliates(att,dfn){ return att.flying ? (!dfn.flying ? dfn.antiair : true) : true; }
+function cwOutcome(){
+  const {att,def,cost}=S_.cw;
+  const a=effAtk(att,{attacking:true,pathCost:cost,target:def});
+  const d=retaliates(att,def)?effAtk(def,{target:att}):0;
+  return {a,d,defDies:def.hp<=a,attDies:att.hp<=d};
+}
+function initiateCombat(att,target,from,to,cost){
+  S_.cw={att,def:target,from,to,cost,phase:0};
+  S_.sel=null; S_.moveMap=null;
+  if(!HEADLESS) render();
+  cwAdvance();
+}
+function cwAdvance(){
+  const cw=S_.cw; if(!cw) return;
+  const responder = cw.phase===0 ? cw.att.owner : cw.def.owner;
+  if (HEADLESS || isBot(responder)){
+    botFast(responder);
+    if (cw.phase===0){ cw.phase=1; if(HEADLESS) cwAdvance(); else sched(cwAdvance, SPEED*0.6); }
+    else { if(HEADLESS) resolveCombat(); else sched(resolveCombat, SPEED*0.6); }
+  } else renderCombatWindow();
+}
+function resolveCombat(){
+  const cw=S_.cw; if(!cw) return;
+  const {att,def,from,to,cost}=cw; S_.cw=null;
+  const aAtk=effAtk(att,{attacking:true,pathCost:cost,target:def});
+  const retal=retaliates(att,def);
+  const dAtk=retal?effAtk(def,{target:att}):0;
+  log(`⚔️ ${att.name} (${aAtk}) ataca a ${def.name} (${dAtk})`,att.owner);
+  def.hp-=aAtk; att.hp-=dAtk;
+  const defDead=def.hp<=0, attDead=att.hp<=0;
+  const exile = att.tags.includes('exile') && defDead && !attDead;
+  if(defDead) destroy(def,exile,att.name);
+  if(attDead) destroy(att,false,def.name);
+  if(defDead && !attDead){
+    S_.board[from.r][from.c].unit=null; S_.board[to.r][to.c].unit=att;
+    log(`🚩 ${att.name} conquista ${COLS[to.c]}${to.r+1}`,att.owner);
+    if(att.tags.includes('titanheal')) heal(att,2,'Crimson Titan');
+    checkReveal(att.owner,to.r);
+  } else if(!attDead) log(`🛡️ ${def.name} mantiene la posición`,def.owner);
+  att.moved=true;
+  if(!HEADLESS){ closeOverlay(); render();
+    if(S_.winner===null && isBot(S_.cur)) sched(botDrive, SPEED); }
+}
+function checkReveal(owner,r){
+  const o=opp(owner);
+  if(!o.king.revealed && territoryOf(r)===o.id){
+    o.king.revealed=true;
+    log(`👑 <b>REVEAL</b> — el Rey de ${o.name} está en ${COLS[o.king.col]}${baseRow(o.id)+1}`);
+  }
+}
+
+/* ---------------- ACCIONES ---------------- */
+function deploy(idx,r,c){
+  const p=cp(), card=p.hand[idx], d=def(card);
+  if(!canPay(p,d.color,d.cost)) return;
+  pay(p,d.color,d.cost); p.hand.splice(idx,1);
+  S_.board[r][c].unit=makeUnit(card.key,p.id);
+  if(!p.deployedCols.includes(c)) p.deployedCols.push(c);
+  if(d.tags&&d.tags.includes('egg')) EGG_STATS.played++;
+  log(`⚔️ ${p.name} despliega <b>${d.name}</b> en ${COLS[c]}${r+1}`,p.id);
+  S_.sel=null; S_.pendingCard=null; if(!HEADLESS) render();
+}
+function spawnToken(pid,key){
+  const p=P(pid), br=baseRow(pid);
+  for(let c=0;c<NC;c++) if(!S_.board[br][c].unit && p.king.col!==c){
+    S_.board[br][c].unit=makeUnit(key,pid); return COLS[c]+(br+1);
+  }
+  return null;
+}
+function doMove(u,dest,mm){
+  const k=K(dest.r,dest.c);
+  const isAtk=mm.attack[k], isCap=mm.capture[k];
+  const info=mm.move[k]||isAtk||isCap; if(!info) return;
+  const from=findUnit(u);
+  /* consumo de movimiento */
+  if(!u.moved) u.moved=true;
+  else if(u.extraMove) u.extraMove=false;
+  else if(P(u.owner).extraMoves>0) P(u.owner).extraMoves--;
+  if(u.tags.includes('charger')) u.chargerUsed=true;
+
+  if(isCap){
+    S_.board[from.r][from.c].unit=null; S_.board[dest.r][dest.c].unit=u;
+    endGame(u.owner,`${u.name} entró al tile del Rey`); return;
+  }
+  if(isAtk){ initiateCombat(u,tile(dest.r,dest.c).unit,from,dest,info.cost); return; }
+  S_.board[from.r][from.c].unit=null; S_.board[dest.r][dest.c].unit=u;
+  log(`👢 ${u.name} → ${COLS[dest.c]}${dest.r+1}`,u.owner);
+  checkReveal(u.owner,dest.r);
+  S_.sel=null; S_.moveMap=null; if(!HEADLESS) render();
+}
+function canBurn(p,card){
+  if(!p.burned) return true;
+  return p.wildBurn>0 && def(card).color==='G';
+}
+function burnCard(idx){
+  const p=cp(); const card=p.hand[idx]; if(!card||!canBurn(p,card)) return;
+  const d=def(card);
+  if(p.burned && p.wildBurn>0) p.wildBurn--;
+  p.hand.splice(idx,1); p.pool[d.color]++; p.av[d.color]++; p.burned=true;
+  log(`🔥 ${p.name} quema <b>${d.name}</b> → +1 ${COLORNAME[d.color]} (total ${p.pool[d.color]})`,p.id);
+  S_.sel=null; if(!HEADLESS) render();
+}
+function playSpell(idx,target){
+  const p=cp(), card=p.hand[idx], d=def(card);
+  if(!canPay(p,d.color,d.cost)) return;
+  const ok=applyEffect(d,p,target,idx);
+  if(ok!==true) return;                       // 'pending' paga en su modal
+  pay(p,d.color,d.cost); p.hand.splice(idx,1); p.discard.push(card);
+  S_.sel=null; S_.pendingCard=null; if(!HEADLESS) render();
+}
+function applyEffect(d,p,t,idx){
+  switch(d.eff){
+    case 'dmg': log(`✨ ${d.name}: ${d.val} daño a ${t.name}`,p.id); damage(t,d.val,d.name); return true;
+    case 'heal': heal(t,d.val,d.name); return true;
+    case 'prevent': t.prevent+=d.val; log(`🛡️ ${d.name}: ${t.name} previene ${d.val} daño`,p.id); return true;
+    case 'wildgrowth': p.wildBurn+=1; p.burned=false;
+      log(`🌱 Wild Growth: puedes quemar una carta Green adicional`,p.id); return true;
+    case 'heal2x3': {
+      const mine=allUnits().filter(x=>x.u.owner===p.id&&x.u.hp<x.u.maxHp)
+        .sort((a,b)=>(b.u.maxHp-b.u.hp)-(a.u.maxHp-a.u.hp));
+      if(!mine.length){ log('No hay Units heridas'); return false; }
+      heal(mine[0].u,3,d.name);
+      if(mine[1]) heal(mine[1].u,3,d.name);
+      return true; }
+    case 'dig': {
+      const look=p.deck.slice(-5).reverse();
+      const hit=look.find(c=>DB[c.key].type==='unit'&&DB[c.key].color==='G');
+      if(!hit){ log(`🔍 ${d.name}: no encontró Unit Green`,p.id); shuffle(p.deck); return true; }
+      p.deck.splice(p.deck.indexOf(hit),1); p.hand.push(hit); shuffle(p.deck);
+      log(`🔍 ${d.name} encuentra <b>${DB[hit.key].name}</b>`,p.id); return true; }
+    case 'buffAtk': t.mods.atk+=d.val; log(`✨ ${d.name} sobre ${t.name} (${d.val>0?'+':''}${d.val} ATK)`,p.id); return true;
+    case 'buffMov': t.mods.mov+=d.val; log(`✨ ${d.name}: ${t.name} +${d.val} MOV`,p.id); return true;
+    case 'grasp': t.mods.atk-=1; t.mods.mov-=1; log(`✨ Death's Grasp debilita a ${t.name}`,p.id); return true;
+    case 'extraMove': t.extraMove=true; log(`✨ Breakthrough: ${t.name} puede moverse otra vez`,p.id); return true;
+    case 'extraMoves3': p.extraMoves+=3; log(`✨ Final Assault: 3 movimientos adicionales`,p.id); return true;
+    case 'root': t.rooted=1; log(`✨ Soul Tax: ${t.name} no podrá moverse en su próximo turno`,p.id); return true;
+    case 'skeletons2': {
+      const a=spawnToken(p.id,'skeleton'), b=spawnToken(p.id,'skeleton');
+      if(!a){ log('No hay espacio en tu Base'); return false; }
+      log(`✨ Open Grave: Skeletons en ${a}${b?', '+b:''}`,p.id); return true; }
+    case 'reclaim': {
+      const cands=p.discard.filter(c=>DB[c.key].type==='unit'&&DB[c.key].color==='B'&&DB[c.key].cost<=2);
+      if(!cands.length){ log('No hay Units válidas en el descarte'); return false; }
+      if(HEADLESS||isBot(p.id)){
+        cands.sort((a,b)=>DB[b.key].cost-DB[a.key].cost);
+        p.discard.splice(p.discard.indexOf(cands[0]),1); p.hand.push(cands[0]);
+        log(`✨ Reclaim devuelve ${DB[cands[0].key].name}`,p.id); return true;
+      }
+      openReclaim(cands,idx); return 'pending'; }
+  }
+  if(d.type==='field'){
+    const o=opp(p.id);
+    if(o.field){ log(`🌎 <b>${FIELDNAME[o.field]}</b> de ${o.name} es destruido`,p.id); o.field=null; }
+    if(p.field) log(`🌎 Tu ${FIELDNAME[p.field]} anterior es reemplazado`,p.id);
+    p.field=d.field; log(`🌎 ${p.name} activa <b>${d.name}</b> — solo puede haber un Field en juego`,p.id); return true;
+  }
+  return false;
+}
+function useKing(target){
+  const p=cp(), k=kingOf(p.id);
+  if(p.king.used||!canPay(p,k.color,k.cost)) return;
+  if((k.kind==='mov'||k.kind==='heal') && !target) return;
+  pay(p,k.color,k.cost); p.king.used=true;
+  if(k.kind==='mov'){ target.mods.mov+=1; log(`👑 War March: ${target.name} +1 MOV`,p.id); }
+  else if(k.kind==='heal'){ heal(target,2,'Renewal'); }
+  else { const s=spawnToken(p.id,'skeleton'); log(`👑 Raise the Fallen: Skeleton en ${s||'—'}`,p.id); }
+  S_.sel=null; S_.pendingCard=null; if(!HEADLESS) render();
+}
+function useNecro(u){
+  const p=cp(); if(u.necroUsed||!canPay(p,'B',1)) return;
+  pay(p,'B',1); u.necroUsed=true;
+  log(`🧙 Necromancer invoca Skeleton en ${spawnToken(p.id,'skeleton')||'—'}`,p.id);
+  if(!HEADLESS) render();
+}
+function useManaToken(){
+  const p=cp(); if(!p.manaToken) return;
+  p.manaToken=false; p.uni+=1;
+  log(`🪙 ${p.name} usa su Mana Token (+1 mana este turno)`,p.id);
+  if(!HEADLESS) render();
+}
+function endGame(winner,why){
+  S_.winner=winner; S_.phase='over';
+  if(!HEADLESS){ P(S_.cur).ms += Date.now()-S_.turnT0; stopClock(); }
+  log(`👑 <b>GAME OVER</b> — gana ${P(winner).name}: ${why}`);
+  if(!HEADLESS){ render(); showGameOver(why); }
+}
+
+/* ============================================================
+   BOT
+   ============================================================ */
+const unitValue = u => (DB[u.key].cost||0)*2 + u.atk + u.maxHp*0.6;
+
+function kingCandidates(forPlayer){        // tiles donde puede estar el Rey enemigo
+  const o=opp(forPlayer), br=baseRow(o.id);
+  if(o.king.revealed || S_.open && false) return [{r:br,c:o.king.col}];
+  if(o.king.revealed) return [{r:br,c:o.king.col}];
+  const cands=[];
+  for(let c=0;c<NC;c++) if(!o.deployedCols.includes(c)) cands.push({r:br,c});
+  return cands.length?cands:[{r:br,c:2}];
+}
+function kingApproaches(pid){
+  const br=baseRow(pid), kc=P(pid).king.col, out=[];
+  for(const [dr,dc] of [[1,0],[-1,0],[0,1],[0,-1]]){
+    const r=br+dr, c=kc+dc;
+    if(!inB(r,c)) continue;
+    if(tile(r,c).terrain==='mountain') continue;   // montaña sella ese acceso
+    out.push({r,c});
+  }
+  return out;
+}
+function turnsToReach(u,r,c,dmap){
+  const d=dmap[K(r,c)]; if(d===undefined) return 99;
+  return Math.ceil(d/Math.max(1,effMov(u)));
+}
+function botCtx(pid){
+  const p=P(pid);
+  const targets=kingCandidates(pid);
+  const toKing=distField(targets,false);
+  const myKing=distField([{r:baseRow(pid),c:p.king.col}],false);
+
+  /* --- accesos a mi Rey y su guarnición --- */
+  const appr=kingApproaches(pid);
+  const apprKeys=appr.map(a=>K(a.r,a.c));
+  const held=appr.filter(a=>{const u=tile(a.r,a.c).unit; return u&&u.owner===pid;}).length;
+  const openLanes=appr.length-held;
+
+  /* --- carrera: turnos para que me maten vs turnos para matar --- */
+  let clockAgainstMe=99, clockForMe=99;
+  allUnits().forEach(x=>{
+    if(x.u.owner!==pid) clockAgainstMe=Math.min(clockAgainstMe,turnsToReach(x.u,x.r,x.c,myKing));
+    else clockForMe=Math.min(clockForMe,turnsToReach(x.u,x.r,x.c,toKing));
+  });
+  const danger = clockAgainstMe;
+  const racing = clockForMe < clockAgainstMe;      // llego antes: presiona
+  const losing = clockAgainstMe <= 2;              // me matan ya: todo a defender
+
+  /* --- mapa de amenaza --- */
+  const threat={};
+  allUnits().forEach(x=>{
+    if(x.u.owner===pid) return;
+    const mm=computeMoves(x.u); if(!mm) return;
+    const a=effAtk(x.u,null);
+    Object.keys(mm.move).concat(Object.keys(mm.attack)).forEach(k=>{ threat[k]=Math.max(threat[k]||0,a); });
+    const pos=K(x.r,x.c); threat[pos]=Math.max(threat[pos]||0,a);
+  });
+
+  /* --- tiles desde donde el enemigo entraría a mi Rey --- */
+  const chokeBonus={};
+  apprKeys.forEach(k=>{ chokeBonus[k]=1; });
+
+  const myCount=allUnits().filter(x=>x.u.owner===pid).length;
+  const enCount=allUnits().filter(x=>x.u.owner!==pid).length;
+  /* --- Eggs: los míos hay que proteger, los suyos hay que romper --- */
+  const myEggs=allUnits().filter(x=>x.u.owner===pid&&x.u.tags.includes('egg'));
+  const enEggs=allUnits().filter(x=>x.u.owner!==pid&&x.u.tags.includes('egg'));
+  const eggUrgency = enEggs.length ? Math.min(...enEggs.map(e=>e.u.hatch)) : 99;
+
+  const needDef = clockAgainstMe<=3 ? appr.length : (clockAgainstMe<=6 ? Math.min(2,appr.length) : 1);
+  const defenders = held;
+  return {toKing,myKing,danger,threat,targets,apprKeys,openLanes,racing,losing,
+          clockAgainstMe,clockForMe,chokeBonus,myCount,enCount,needDef,defenders,
+          myEggs,enEggs,eggUrgency};
+}
+
+function scoreAttack(u,dest,cost,ctx){
+  const dfn=tile(dest.r,dest.c).unit;
+  const a=effAtk(u,{attacking:true,pathCost:cost,target:dfn});
+  const d=retaliates(u,dfn)?effAtk(dfn,{target:u}):0;
+  const defDies=dfn.hp<=a, attDies=u.hp<=d;
+  let s=0;
+
+  /* valor del intercambio: nunca regales material */
+  if(defDies && !attDies)      s += unitValue(dfn)*2.0 + 8;      // trade limpio
+  else if(defDies && attDies)  s += (unitValue(dfn)-unitValue(u))*1.8;  // trade parejo
+  else if(!defDies && attDies) s -= unitValue(u)*2.2;             // regalo: nunca
+  else                         s += a*1.6 - d*1.6;                // chip damage
+
+  /* romper el Egg antes de que abra */
+  if(dfn.tags.includes('egg')){
+    s += 40;
+    s += Math.max(0,(4-dfn.hatch))*14;     // cuanto más cerca de abrir, más urgente
+    if(defDies) s += 60;                    // matarlo cierra la partida
+  }
+  if(dfn.tags.includes('diagonal')) s += 25;  // el dragón hay que responderlo
+  /* matar amenazas cerca de MI Rey vale muchísimo */
+  const dk=ctx.myKing[K(dest.r,dest.c)];
+  if(dk!==undefined && dk<=3) s += (4-dk)*9;
+  if(ctx.apprKeys.includes(K(dest.r,dest.c))) s += 22;   // está en el acceso al Rey
+  if(ctx.losing && dk!==undefined && dk<=4) s += 30;     // emergencia
+
+  /* progreso hacia el Rey enemigo */
+  const pos=findUnit(u);
+  const prog=(ctx.toKing[K(pos.r,pos.c)]??20)-(ctx.toKing[K(dest.r,dest.c)]??20);
+  s += prog*(ctx.racing?4.5:2.0);
+
+  return s+Math.random()*1.2;
+}
+function scoreMove(u,dest,ctx){
+  const pos=findUnit(u);
+  const before=ctx.toKing[K(pos.r,pos.c)]??20, after=ctx.toKing[K(dest.r,dest.c)]??20;
+  const dk=ctx.myKing[K(dest.r,dest.c)]??20;
+  let s=0;
+
+  /* avance: pesa más si voy ganando la carrera */
+  s += (before-after)*(ctx.racing?8.5:5.0);
+
+  /* NO regalar unidades */
+  const th=ctx.threat[K(dest.r,dest.c)]||0;
+  if(th>0) s -= (th>=u.hp) ? unitValue(u)*1.1 : th*1.5;
+
+  /* GUARNICIÓN: tapar accesos al Rey es la clave defensiva */
+  if(ctx.apprKeys.includes(K(dest.r,dest.c))){
+    let g = 16;
+    if(ctx.openLanes>0) g += 16;                 // hay hueco: taparlo
+    if(ctx.clockAgainstMe<=5) g += 14;
+    if(ctx.clockAgainstMe<=3) g += 22;           // vienen ya
+    if(ctx.clockAgainstMe<=1) g += 40;           // llegan el próximo turno
+    if(u.maxHp>=4) g += 6+ (u.maxHp-4)*2;        // los tanques defienden mejor
+    if(effMov(u)<=1) g += TUNE.slowGarr;                     // si es lento, aquí es donde sirve
+    if(u.token) g += 4;                          // skeletons son chapa barata
+    s += g;
+  }
+  /* proteger mi propio Egg: quedarme adyacente a él */
+  if(ctx.myEggs.length){
+    const near=Math.min(...ctx.myEggs.map(e=>Math.abs(e.r-dest.r)+Math.abs(e.c-dest.c)));
+    if(near===1) s += 20;
+    else if(near===2) s += 8;
+  }
+  /* cazar el Egg enemigo */
+  if(ctx.enEggs.length){
+    const d0=Math.min(...ctx.enEggs.map(e=>Math.abs(e.r-pos.r)+Math.abs(e.c-pos.c)));
+    const d1=Math.min(...ctx.enEggs.map(e=>Math.abs(e.r-dest.r)+Math.abs(e.c-dest.c)));
+    s += (d0-d1) * (ctx.eggUrgency<=2 ? 16 : 9);
+  }
+  /* replegarse si estoy perdiendo la carrera */
+  if(ctx.losing) s += Math.max(0,6-dk)*8;
+  else if(ctx.clockAgainstMe<=3) s += Math.max(0,4-dk)*4;
+
+  /* si ya estoy guarneciendo un acceso y no gano nada, quédate */
+  if(ctx.apprKeys.includes(K(pos.r,pos.c)) && !ctx.apprKeys.includes(K(dest.r,dest.c))
+     && ctx.clockAgainstMe<=6) s -= TUNE.stay;
+  /* presión y terreno */
+  if(territoryOf(dest.r)===opp(u.owner).id) s += ctx.racing?5:2;
+  if(tile(dest.r,dest.c).terrain==='river') s -= 3;     // quedarse en el río es malo
+  if(before-after<=0 && !ctx.apprKeys.includes(K(dest.r,dest.c)) && dk>4) s -= 4; // no vagues
+
+  return s+Math.random()*1.5;
+}
+function botBestMove(pid,ctx){
+  let best=null;
+  allUnits().forEach(({u,r,c})=>{
+    if(u.owner!==pid||!canMove(u)) return;
+    const mm=computeMoves(u); if(!mm) return;
+    for(const m of Object.values(mm.capture)) { const s=99999; if(!best||s>best.s) best={s,u,dest:m,mm}; }
+    for(const m of Object.values(mm.attack)) { const s=scoreAttack(u,m,m.cost,ctx); if(!best||s>best.s) best={s,u,dest:m,mm}; }
+    for(const m of Object.values(mm.move))   { const s=scoreMove(u,m,ctx);        if(!best||s>best.s) best={s,u,dest:m,mm}; }
+  });
+  return best;
+}
+/* ---- quemar: elige la peor carta de la mano ---- */
+function burnScore(card,p){
+  const d=DB[card.key]; let s=0;
+  s += d.cost*1.5;
+  if(d.type==='unit') s += d.atk+d.hp;
+  if(d.type==='field') s -= 4;
+  if(d.rar==='M') s += 6;
+  const dup=p.hand.filter(c=>c.key===card.key).length;
+  if(dup>2) s -= 3;
+  const maxMana=p.pool[d.color];
+  if(d.cost>maxMana+2) s -= 3;                                    // impagable por ahora
+  if(d.tags&&d.tags.includes('egg')) s += 20;                     // NUNCA quemes el Egg
+  if(d.eff==='wildgrowth') s -= 2;                                // Wild Growth quema bien
+  if(d.eff==='heal'&&p.hand.filter(c=>DB[c.key].eff==='heal').length>3) s -= 2;
+  return s;
+}
+function botBurn(p){
+  if(p.burned||!p.hand.length) return false;
+  const total=p.pool.R+p.pool.B;
+  if(total>=8 && p.hand.length<=4) return false;
+  let worst=0;
+  p.hand.forEach((c,i)=>{ if(burnScore(c,p)<burnScore(p.hand[worst],p)) worst=i; });
+  burnCard(worst); return true;
+}
+/* ---- cartas ---- */
+function botPlayCard(pid,ctx){
+  const p=P(pid);
+  const enemies=allUnits().filter(x=>x.u.owner!==pid);
+  const mine=allUnits().filter(x=>x.u.owner===pid);
+  const aff=i=>{const d=def(p.hand[i]);return canPay(p,d.color,d.cost)};
+
+  // 1) remate: ¿algún hechizo/king me da la captura?
+  //    (Adrenaline / War March aumentan MOV)
+  const movBoost=(fn)=>{
+    for(const {u} of mine){
+      if(!canMove(u)) continue;
+      const before=computeMoves(u); if(before&&Object.keys(before.capture).length) continue;
+      u.mods.mov+=1; const after=computeMoves(u); u.mods.mov-=1;
+      if(after&&Object.keys(after.capture).length) return u;
+    }
+    return null;
+  };
+  const adrIdx=p.hand.findIndex(c=>c.key==='adrenaline');
+  if(adrIdx>=0&&aff(adrIdx)){ const t=movBoost(); if(t){ playSpell(adrIdx,t); return true; } }
+  const myK=kingOf(pid);
+  if(myK.kind==='mov'&&!p.king.used&&canPay(p,myK.color,myK.cost)){ const t=movBoost(); if(t){ useKing(t); return true; } }
+
+  // 1.5) GREEN — Ramp, sustain y el plan del Egg
+  if(p.color==='G'){
+    const wgIdx=p.hand.findIndex(c=>c.key==='wild_growth');
+    const greenInHand=p.hand.filter(c=>def(c).color==='G').length;
+    // Wild Growth: solo si hay carta Green de sobra para quemar y no estoy en emergencia
+    if(wgIdx>=0&&aff(wgIdx)&&p.burned&&p.wildBurn===0&&greenInHand>=3&&ctx.clockAgainstMe>=6&&p.pool.G<6&&ctx.openLanes===0){
+      playSpell(wgIdx,null); return true;
+    }
+    // Nature's Calling: buscar cuerpo cuando falta material
+    const ncIdx=p.hand.findIndex(c=>c.key==='natures_calling');
+    if(ncIdx>=0&&aff(ncIdx)&&p.hand.filter(c=>def(c).type==='unit').length<=1&&p.deck.length>5){
+      playSpell(ncIdx,null); return true;
+    }
+    // King Renewal: curar la Unit más valiosa herida (prioridad al Egg)
+    if(myKind(pid)==='heal'&&!p.king.used&&canPay(p,'G',1)){
+      const wt=x=>(x.u.tags.includes('egg')?100:0)
+                 +(ctx.apprKeys.includes(K(x.r,x.c))?40:0)
+                 +unitValue(x.u);
+      const hurt=mine.filter(x=>x.u.hp<x.u.maxHp).sort((a,b)=>wt(b)-wt(a));
+      if(hurt.length){ useKing(hurt[0].u); return true; }
+    }
+    // Ancient Blessing: reconstruir línea si hay 2+ heridos
+    const abIdx=p.hand.findIndex(c=>c.key==='ancient_blessing');
+    if(abIdx>=0&&aff(abIdx)&&mine.filter(x=>x.u.maxHp-x.u.hp>=3).length>=2){ playSpell(abIdx,null); return true; }
+    // Regrowth (Slow-use fuera de combate) si algo importante está muy herido
+    const rgIdx=p.hand.findIndex(c=>c.key==='regrowth');
+    if(rgIdx>=0&&aff(rgIdx)&&totalMana(p)>=3){
+      const crit=mine.filter(x=>x.u.maxHp-x.u.hp>=2&&(x.u.tags.includes('egg')||unitValue(x.u)>=10));
+      if(crit.length){ playSpell(rgIdx,crit[0].u); return true; }
+    }
+  }
+
+  // 2) remoción sobre la mayor amenaza
+  const removal=p.hand.map((c,i)=>({c,i,d:def(c)})).filter(x=>x.d.eff==='dmg'&&aff(x.i));
+  if(removal.length&&enemies.length){
+    for(const rm of removal.sort((a,b)=>a.d.cost-b.d.cost)){
+      const legal=enemies.filter(x=>rm.d.tgt!=='wounded'||x.u.hp<x.u.maxHp);
+      if(!legal.length) continue;
+      const kills=legal.filter(x=>x.u.hp<=rm.d.val)
+        .sort((a,b)=>unitValue(b.u)-unitValue(a.u));
+      const near=legal.filter(x=>(ctx.myKing[K(x.r,x.c)]??20)<=3)
+        .sort((a,b)=>unitValue(b.u)-unitValue(a.u));
+      const tgt = kills[0] || (near[0]&&unitValue(near[0].u)>7?near[0]:null);
+      if(tgt){ playSpell(rm.i,tgt.u); return true; }
+    }
+  }
+  // 3) Soul Tax sobre la amenaza más cercana a mi Rey
+  const taxIdx=p.hand.findIndex(c=>c.key==='soul_tax');
+  if(taxIdx>=0&&aff(taxIdx)){
+    const near=enemies.filter(x=>x.u.rooted===0&&(ctx.myKing[K(x.r,x.c)]??20)<=effMov(x.u)+3)
+      .sort((a,b)=>unitValue(b.u)-unitValue(a.u));
+    if(near.length){ playSpell(taxIdx,near[0].u); return true; }
+  }
+  // 4) Field
+  const fIdx=p.hand.findIndex(c=>def(c).type==='field');
+  if(fIdx>=0&&aff(fIdx)){
+    const d=def(p.hand[fIdx]);
+    const enemyField=P(1-pid).field;
+    const inMine=allUnits().filter(x=>territoryOf(x.r)===pid);
+    const enemyIn=inMine.filter(x=>x.u.owner!==pid).length, myIn=inMine.filter(x=>x.u.owner===pid).length;
+    // vale la pena si me sirve, o si le arranco el suyo al rival
+    const useful = d.field==='decay' ? enemyIn>0
+                 : d.field==='grow'  ? myIn>=2
+                 : enemyIn>myIn&&enemyIn>0;
+    const steal = !!enemyField;
+    if((useful&&p.field!==d.field) || steal){ playSpell(fIdx,null); return true; }
+  }
+  // 5) Open Grave / Reclaim si sobra mana
+  const ogIdx=p.hand.findIndex(c=>c.key==='open_grave');
+  if(ogIdx>=0&&aff(ogIdx)){
+    const br=baseRow(pid); let free=0;
+    for(let c=0;c<NC;c++) if(!tile(br,c).unit&&p.king.col!==c) free++;
+    if(free>=2 && (ctx.clockAgainstMe<=4 || totalMana(p)>=3)){ playSpell(ogIdx,null); return true; }
+  }
+  // 6) desplegar la mejor Unit pagable
+  const defensive = ctx.needDef>ctx.defenders || ctx.openLanes>=2;
+  const eggSafe = ctx.clockAgainstMe>=5 && ctx.myCount>=2 && !ctx.myEggs.length;
+  const units=p.hand.map((c,i)=>({c,i,d:def(c)})).filter(x=>x.d.type==='unit'&&aff(x.i))
+    .filter(x=>!(x.d.tags.includes('egg') && !eggSafe))
+    .sort((a,b)=>{
+      const sc=d=> d.tags.includes('egg') ? 999
+        : defensive ? (d.hp*2.2+d.atk) : (d.atk+d.hp+d.mov*3);
+      return sc(b.d)-sc(a.d);
+    });
+  if(units.length){
+    const br=baseRow(pid); const spots=[];
+    for(let c=0;c<NC;c++) if(!tile(br,c).unit&&p.king.col!==c) spots.push(c);
+    if(spots.length){
+      const openAppr = ctx.apprKeys.filter(k=>{ const [r,c]=k.split(',').map(Number);
+        const u=tile(r,c).unit; return !(u&&u.owner===pid); });
+      const distToOpen = col => {
+        if(!openAppr.length) return Math.abs(col-p.king.col);
+        return Math.min(...openAppr.map(k=>{ const [r,c]=k.split(',').map(Number);
+          return Math.abs(br-r)+Math.abs(col-c); }));
+      };
+      const placingEgg = units[0].d.tags.includes('egg');
+      spots.sort((a,b)=>{
+        const pref=x=> placingEgg ? Math.abs(x-p.king.col)
+                     : defensive ? distToOpen(x) : (ctx.toKing[K(br,x)]??20);
+        return pref(a)-pref(b);
+      });
+      deploy(units[0].i,br,spots[0]); return true;
+    }
+  }
+  // 7) Necromancer / Rey invocador con mana sobrante
+  const necro=mine.find(x=>x.u.tags.includes('necro')&&!x.u.necroUsed);
+  if(necro&&canPay(p,'B',1)){ useNecro(necro.u); return true; }
+  if(myK.kind==='skeleton'&&!p.king.used&&canPay(p,myK.color,myK.cost)){
+    const br=baseRow(pid); let free=false;
+    for(let c=0;c<NC;c++) if(!tile(br,c).unit&&p.king.col!==c) free=true;
+    if(free){ useKing(null); return true; }
+  }
+  // 8) Breakthrough / Final Assault si estamos cerca del Rey enemigo
+  const closest=Math.min(...mine.map(x=>ctx.toKing[K(x.r,x.c)]??20),20);
+  const faIdx=p.hand.findIndex(c=>c.key==='final_assault');
+  if(faIdx>=0&&aff(faIdx)&&closest<=4&&mine.filter(x=>x.u.moved).length>=2){ playSpell(faIdx,null); return true; }
+  const btIdx=p.hand.findIndex(c=>c.key==='breakthrough');
+  if(btIdx>=0&&aff(btIdx)&&closest<=3){
+    const cand=mine.filter(x=>x.u.moved&&!x.u.extraMove).sort((a,b)=>(ctx.toKing[K(a.r,a.c)]??20)-(ctx.toKing[K(b.r,b.c)]??20));
+    if(cand.length){ playSpell(btIdx,cand[0].u); return true; }
+  }
+  // 9) Mana Token si desbloquea algo
+  if(p.manaToken){
+    const blocked=p.hand.some(c=>{const d=def(c);return !canPay(p,d.color,d.cost)&&(p.av[d.color]+p.uni+1)>=d.cost&&(d.type==='unit'||d.eff==='dmg')});
+    if(blocked){ useManaToken(); return true; }
+  }
+  return false;
+}
+function botAct(){
+  const pid=S_.cur, p=P(pid);
+  if(S_.winner!==null) return false;
+  if(botBurn(p)) return true;
+  const ctx=botCtx(pid);
+  if(botPlayCard(pid,ctx)) return true;
+  const best=botBestMove(pid,ctx);
+  if(best && best.s>-4){ doMove(best.u,best.dest,best.mm); return true; }
+  return false;
+}
+function botDiscard(){
+  const p=cp();
+  while(p.hand.length>8){
+    let worst=0;
+    p.hand.forEach((c,i)=>{ if(burnScore(c,p)<burnScore(p.hand[worst],p)) worst=i; });
+    p.discard.push(p.hand.splice(worst,1)[0]);
+  }
+}
+function botFast(pid){
+  const p=P(pid), cw=S_.cw; if(!cw) return;
+  for(let n=0;n<3;n++){
+    const o=cwOutcome();
+    const amAtt = pid===cw.att.owner;
+    let played=false;
+    const opts=p.hand.map((c,i)=>({c,i,d:def(c)})).filter(x=>x.d.type==='fast'&&canPay(p,x.d.color,x.d.cost));
+    for(const x of opts){
+      const mine = amAtt?cw.att:cw.def, theirs = amAtt?cw.def:cw.att;
+      let worth=false;
+      if(x.d.eff==='buffAtk'&&x.d.val>0){          // Bloodrush: convierte en kill
+        const dies = amAtt ? (cw.def.hp<=o.a+x.d.val && !o.defDies) : (cw.att.hp<=o.d+x.d.val && !o.attDies);
+        worth = dies && retaliates(cw.att,cw.def);
+        if(amAtt) worth = cw.def.hp<=o.a+x.d.val && !o.defDies;
+      } else if(x.d.eff==='buffAtk'&&x.d.val<0){    // Wither: sobrevive
+        const survive = amAtt ? (o.attDies && cw.att.hp>o.d+x.d.val) : (o.defDies && cw.def.hp>o.a+x.d.val);
+        worth = survive;
+      } else if(x.d.eff==='grasp'){
+        const survive = amAtt ? (o.attDies && cw.att.hp>o.d-1) : (o.defDies && cw.def.hp>o.a-1);
+        worth = survive;
+      } else if(x.d.eff==='heal'){
+        /* Regrowth: sobrevivir al golpe, o convertirlo en trade favorable */
+        const incoming = amAtt ? o.d : o.a;
+        const iDie     = amAtt ? o.attDies : o.defDies;
+        worth = iDie && (mine.hp+x.d.val) > incoming;
+      } else if(x.d.eff==='prevent'){
+        /* Natural Armor: previene daño, mejor si me salva la vida */
+        const incoming = amAtt ? o.d : o.a;
+        const iDie     = amAtt ? o.attDies : o.defDies;
+        worth = (iDie && mine.hp > incoming-x.d.val) ||
+                (mine.tags.includes('egg')) ||
+                (unitValue(mine)>=12 && incoming>=x.d.val);
+      }
+      if(worth){
+        const tgt = x.d.ctgt==='self' ? mine : theirs;
+        applyEffect(x.d,p,tgt); pay(p,x.d.color,x.d.cost);
+        p.hand.splice(x.i,1); p.discard.push(x.c);
+        played=true; break;
+      }
+    }
+    if(!played) break;
+  }
+}
+/* driver animado */
+function botDrive(){
+  if(S_.winner!==null||S_.phase!=='play') return;
+  if(S_.cw) return;
+  if(!isBot(S_.cur)) return;
+  const acted=botAct();
+  if(S_.winner!==null) return;
+  if(S_.cw) return;                       // el combate reanuda solo
+  if(acted){ if(!HEADLESS) render(); sched(botDrive, SPEED); }
+  else { botDiscard(); sched(()=>{ if(S_.winner===null) endTurnCore(); }, SPEED); }
+}
+/* driver síncrono (simulación) */
+function botTurnSync(){
+  let g=0;
+  while(g++<150){
+    const acted=botAct();
+    if(S_.winner!==null) return;
+    if(!acted) break;
+  }
+  botDiscard(); endTurnCore();
+}
+
+/* ============================================================
+   SIMULACIÓN POR LOTES
+   ============================================================ */
+let SIM_MATCH=[0,1];
+function simSetup(){
+  S_=newState({open:true,mode:['bot','bot'],decks:SIM_MATCH.slice()});
+  S_.players.forEach(p=>{ p.deck=buildDeck(p.deckIdx); draw(p,6); });
+  S_.players.forEach(p=>{ p.king.col=Math.random()*NC|0; });
+  [0,1].forEach(i=>{
+    const rows = i===0?[1,2]:[4,5];
+    const set = TERRAIN_SETS[0].list;
+    set.forEach(kind=>{
+      for(let tries=0;tries<50;tries++){
+        const r=rows[Math.random()*2|0], c=Math.random()*NC|0;
+        if(!S_.board[r][c].terrain){ S_.board[r][c].terrain=kind; break; }
+      }
+    });
+  });
+  S_.phase='play';
+}
+function runBatch(n,match){
+  if(match) SIM_MATCH=match.slice();
+  const prev=HEADLESS; HEADLESS=true;
+  const res={0:0,1:0,draw:0}, turns=[], t0=Date.now();
+  EGG_STATS={played:0,hatched:0,hatchWins:0};
+  for(let g=0;g<n;g++){
+    simSetup(); startTurn();
+    let guard=0;
+    while(S_.winner===null && S_.turn<=60 && guard++<400) botTurnSync();
+    if(S_.winner!==null){ res[S_.winner]++; turns.push(S_.turn);
+      if(S_.hatchedBy===S_.winner) EGG_STATS.hatchWins++; } else res.draw++;
+  }
+  const ms=Date.now()-t0;
+  HEADLESS=prev;
+  turns.sort((a,b)=>a-b);
+  const avg=turns.reduce((a,b)=>a+b,0)/(turns.length||1);
+  const hist={};
+  turns.forEach(t=>{ const b=t<=10?'≤10':t<=15?'11-15':t<=20?'16-20':t<=30?'21-30':'31+'; hist[b]=(hist[b]||0)+1; });
+  return {n,res,turns,avg,med:turns[turns.length>>1],min:turns[0],max:turns[turns.length-1],ms,hist,
+          names:[DECKS[SIM_MATCH[0]].name,DECKS[SIM_MATCH[1]].name],
+          eggHatched:EGG_STATS.hatched, eggPlayed:EGG_STATS.played, eggWins:EGG_STATS.hatchWins};
+}
+
+/* ============================================================
+   UI
+   ============================================================ */
+const $ = id => document.getElementById(id);
+function reportError(where,err){
+  try{
+    console.error('[SOVEREIGN]',where,err);
+    const h=$('hint');
+    if(h) h.innerHTML=`<span style="color:#ff8c7a">⚠️ Error en ${where}: ${err&&err.message?err.message:err}</span>`;
+  }catch(e){}
+}
+function safe(where,fn){ try{ return fn(); }catch(err){ reportError(where,err); } }
+const ov = () => $('overlay'), md = () => $('modal');
+function openOverlay(html){ md().innerHTML=html; ov().classList.remove('hide'); }
+function closeOverlay(){ ov().classList.add('hide'); }
+function clearSel(){ S_.sel=null; S_.moveMap=null; S_.pendingCard=null; }
+const view = () => S_.viewer;
+const myTurn = () => S_.cur===view() && !isBot(S_.cur) && !S_.cw && S_.phase==='play';
+
+function fmt(ms){ const s=Math.floor(ms/1000); return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); }
+function startClock(){ stopClock(); S_.t0=Date.now(); S_.turnT0=Date.now();
+  clockTimer=setInterval(()=>{ const e=$('clock'); if(e&&S_) e.textContent='⏱ '+fmt(Date.now()-S_.t0); },500); }
+function stopClock(){ if(clockTimer){ clearInterval(clockTimer); clockTimer=null; } }
+
+const DECKGLYPH={R:'🔥',B:'💀',G:'🌿'};
+const PHASES=[['move','Mover unidades'],['play','Jugar cartas'],['combat','Combatir'],['end','Finalizar turno']];
+
+function pipRow(p){
+  const out=[];
+  for(const col of ['R','B','G']){
+    for(let i=0;i<p.pool[col];i++) out.push(`<span class="pip on ${col}"></span>`);
+  }
+  for(let i=0;i<p.uni;i++) out.push('<span class="pip on" style="background:#d9b45e"></span>');
+  while(out.length<6) out.push('<span class="pip"></span>');
+  return out.slice(0,8).join('');
+}
+function sideHTML(p,isMe){
+  const spent=totalMana(p);
+  return `<div class="stat"><i>📖</i>${p.hand.length}<i>Mano</i></div>
+    <div class="stat"><i>🗃</i>${p.deck.length}<i>Deck</i></div>
+    <div class="stat"><i>💧</i>${spent}</div>
+    <div class="pips">${pipRow(p)}</div>`;
+}
+function renderSides(){
+  const v=view();
+  [0,1].forEach(i=>{
+    const p=P(i), other=(i!==v);
+    $('crest'+i).className='crest '+p.color;
+    $('crest'+i).textContent=DECKGLYPH[p.color];
+    $('name'+i).innerHTML=`${other?'OPONENTE':'TÚ'} — <b>${p.deckName}</b>${isBot(i)?' 🤖':''}`;
+    $('stats'+i).innerHTML=sideHTML(p,!other);
+    $('side'+i).className='pside'+(i===1?' right':'')+(S_.cur===i?' active-side '+p.color:'');
+  });
+  const cur=cp();
+  $('turnflag').innerHTML=`Turno ${S_.turn} · <b>${cur.deckName}</b> · ⏱ ${fmt(S_.t0?Date.now()-S_.t0:0)}`;
+}
+function renderPhases(){
+  const el=$('phases'); el.innerHTML='';
+  const c=cp().color;
+  const act = S_.cw ? 'combat' : (S_.pendingCard ? 'play' : 'move');
+  PHASES.forEach(([k,lb])=>{
+    const d=document.createElement('div');
+    d.className='phase'+(k===act?' on '+c:'');
+    d.innerHTML=`<span class="ar">${k===act?'▶':'▷'}</span>${lb}`;
+    el.appendChild(d);
+  });
+}
+function fitBoard(){
+  const area=$('boardarea'); if(!area) return;
+  const W=area.clientWidth, H=area.clientHeight;
+  if(!W||!H) return;
+  const PAD=12, GAP=3, LBL=14;
+  const tw=(W-PAD-LBL-GAP*6)/5;
+  const th=(H-PAD-LBL-GAP*8)/7;
+  const cap=window.innerWidth>=940?92:86;
+  const ts=Math.max(20,Math.min(tw,th,cap));
+  document.documentElement.style.setProperty('--ts',ts.toFixed(2)+'px');
+}
+function renderBoard(){
+  const v=view(), box=$('boardbox');
+  let frag;
+  try{ frag=buildBoard(v); }
+  catch(err){ reportError('renderBoard',err); return; }
+  box.innerHTML=''; frag.forEach(el=>box.appendChild(el)); fitBoard();
+}
+function buildBoard(v){
+  const out=[];
+  const corner=document.createElement('div'); out.push(corner);
+  COLS.forEach(c=>{ const d=document.createElement('div'); d.className='hlbl'; d.textContent=c; out.push(d); });
+  const rows = v===0?[6,5,4,3,2,1,0]:[0,1,2,3,4,5,6];
+  for(const r of rows){
+    const lb=document.createElement('div'); lb.className='vlbl'; lb.textContent=r+1; out.push(lb);
+    for(let c=0;c<NC;c++) out.push(tileEl(r,c));
+  }
+  return out;
+}
+/* ---- panel de detalle: se llena al click en carta o unidad ---- */
+let DETAIL=null;
+function showDetail(d,live){ DETAIL={d,live}; renderDetail(); }
+function clearDetail(){ DETAIL=null; renderDetail(); }
+function renderDetail(){
+  const el=$('detail'), pop=$('cardpop'), sc=$('popscrim');
+  if(!DETAIL){ if(pop) pop.classList.remove('show'); if(sc) sc.classList.remove('show');
+    if(el) el.innerHTML=''; return; }
+  const {d,live}=DETAIL;
+  const TYPE={unit:'Unidad',fast:'Hechizo rápido',slow:'Hechizo lento',field:'Field'};
+  const RAR={C:'Común',U:'Poco común',R:'Rara',M:'Mítica',T:'Token'};
+  let stats='';
+  if(d.type==='unit'){
+    const atk = live?effAtk(live,null):d.atk;
+    const hp  = live?live.hp:d.hp;
+    const mov = live?effMov(live):d.mov;
+    stats=`<div class="dstats">
+      <div class="dstat atk">⚔ ${atk}</div>
+      <div class="dclass">${d.tags&&d.tags.includes('flying')?'AIR':'GROUND'}</div>
+      <div class="dstat hp">❤ ${hp}${live&&live.hp<live.maxHp?'<span style="color:var(--dim);font-weight:400">/'+live.maxHp+'</span>':''}</div>
+      <div class="dstat mov">👣 ${mov}</div></div>`;
+  }
+  const extra=[];
+  if(live&&live.hatch>0) extra.push(`🥚 Hatch restantes: <b>${live.hatch}</b>`);
+  if(live&&live.rooted>0) extra.push('⛓️ Inmovilizada este turno');
+  if(live&&live.prevent>0) extra.push(`🛡️ Previene ${live.prevent} daño`);
+  if(live&&!canMove(live)&&live.owner===S_.cur&&!live.tags.includes('egg')) extra.push('✓ Ya actuó');
+  const deckName=(DECKS.find(x=>x.color===d.color)||{}).name||'—';
+  el.innerHTML=`<div class="detail ${d.color}">
+    <div class="dhead"><div class="dcost">${d.cost}</div><div class="dname">${d.name}</div>
+      <div class="dx" id="dxbtn">✕</div></div>
+    <div class="dart">${d.glyph||'✦'}</div>
+    ${stats}
+    <div class="dtext">${d.text||'—'}</div>
+    ${extra.length?`<div class="dflavor">${extra.join('<br>')}</div>`:''}
+    <div class="dmeta"><span>${COLORNAME[d.color]} ${d.cost} maná</span><span>${TYPE[d.type]||d.type}</span>
+      <span>${deckName}</span><span>${RAR[d.rar]||d.rar}</span></div>
+    ${live?'<div class="dmov" id="dmovgrid"></div>':''}</div>`;
+  const x=$('dxbtn'); if(x) x.onclick=()=>clearDetail();
+  if(live) renderMovGrid(live);
+  if(pop) pop.classList.add('show');
+  if(sc){ sc.classList.add('show'); sc.onclick=()=>clearDetail(); }
+}
+function renderMovGrid(u){
+  const g=$('dmovgrid'); if(!g) return; g.innerHTML='';
+  const reach={};
+  if(u){
+    const mm=computeMoves(u), pos=findUnit(u);
+    if(mm&&pos){
+      Object.keys(mm.move).forEach(k=>{const[r,c]=k.split(',').map(Number);reach[(r-pos.r)+','+(c-pos.c)]='ok';});
+      Object.keys(mm.attack).concat(Object.keys(mm.capture)).forEach(k=>{
+        const[r,c]=k.split(',').map(Number);reach[(r-pos.r)+','+(c-pos.c)]='atk';});
+    }
+  }
+  for(let dr=-2;dr<=2;dr++) for(let dc=-2;dc<=2;dc++){
+    const d=document.createElement('div');
+    if(dr===0&&dc===0){ d.className='mcell self'; d.textContent=u?u.glyph:'·'; }
+    else { const k=reach[dr+','+dc]; d.className='mcell'+(k?' '+k:''); }
+    g.appendChild(d);
+  }
+}
+function renderFieldChip(){
+  const el=$('fieldchip'); if(!el) return;
+  const f=[0,1].map(i=>P(i).field?`<span class="chip on">${FIELDNAME[P(i).field]}<br>${P(i).deckName}</span>`:'').filter(Boolean);
+  el.innerHTML=f.length?f.join(''):'<span class="chip">Sin Field activo</span>';
+}
+/* ---------- legalidad de despliegue y objetivos ---------- */
+function legalDeploy(r,c){ const p=cp(); return r===baseRow(p.id)&&!tile(r,c).unit&&p.king.col!==c; }
+function legalTarget(pc,r,c){
+  const u=tile(r,c).unit; if(!u) return false;
+  const t=pc.d.tgt;
+  if(t==='ally'||t==='kingability') return u.owner===S_.cur;
+  if(t==='enemy') return u.owner!==S_.cur;
+  if(t==='wounded') return u.owner!==S_.cur&&u.hp<u.maxHp;
+  if(t==='any') return true;
+  return false;
+}
+/* ---------- interacción con el tablero ---------- */
+function clickTile(r,c){
+  /* --- FASE DE COLOCACIÓN: sobre el mapa real --- */
+  if(S_.phase==='setup'){ return setupClick(r,c); }
+  if(!myTurn()) return;
+  const pc=S_.pendingCard;
+  if(pc){
+    if(pc.mode==='deploy'&&legalDeploy(r,c)) return deploy(pc.idx,r,c);
+    if(pc.mode==='target'&&legalTarget(pc,r,c)){
+      if(pc.kind==='king') return useKing(tile(r,c).unit);
+      return playSpell(pc.idx,tile(r,c).unit);
+    }
+    return;
+  }
+  if(S_.sel&&S_.sel.type==='unit'&&S_.moveMap){
+    const k=K(r,c);
+    if(S_.moveMap.move[k]||S_.moveMap.attack[k]||S_.moveMap.capture[k]) return doMove(S_.sel.unit,{r,c},S_.moveMap);
+  }
+  const u=tile(r,c).unit;
+  if(u&&u.owner===S_.cur){
+    if(S_.sel&&S_.sel.unit===u){ clearSel(); render(); return; }
+    S_.sel={type:'unit',unit:u};
+    S_.moveMap=canMove(u)?computeMoves(u):null;
+    render(); return;
+  }
+  clearSel(); render();
+}
+function renderSetupView(){
+  renderSides(); renderBoard(); renderFieldChip();
+  const mb=$('manabar'); if(mb) mb.innerHTML='<span class="chip on">Fase de colocación</span>';
+  const ab=$('abilitybar'); if(ab) ab.innerHTML='';
+  const ac=$('actions'); if(ac) ac.innerHTML='';
+  const hd=$('hand'); if(hd) hd.innerHTML='';
+  const be=$('btnEnd'); if(be) be.disabled=true;
+  setupPrompt();
+}
+function renderMana(){
+  const p=P(view()), el=$('manabar'); el.innerHTML='';
+  for(const col of ['R','B','G']){
+    if(!p.pool[col]&&!p.av[col]) continue;
+    const d=document.createElement('div'); d.className='chip on';
+    d.innerHTML=`${COLORNAME[col]} <b>${p.av[col]}</b>/${p.pool[col]}`; el.appendChild(d);
+  }
+  if(p.uni>0){ const d=document.createElement('div'); d.className='chip on'; d.innerHTML=`🪙 ${p.uni}`; el.appendChild(d); }
+  if(!p.pool.R&&!p.pool.B&&!p.pool.G){
+    const d=document.createElement('div'); d.className='chip'; d.textContent='Sin maná — quema una carta'; el.appendChild(d); }
+  const chips=[];
+  if(!p.burned&&S_.cur===p.id) chips.push('🔥 Burn disponible');
+  if(p.wildBurn>0) chips.push(`🌳 Burn Green x${p.wildBurn}`);
+  if(p.extraMoves) chips.push(`Mov. extra <b>${p.extraMoves}</b>`);
+  if(p.manaToken) chips.push('🪙 Mana Token');
+  if(p.exhaust) chips.push(`⚠️ Exhaustion ${p.exhaust}`);
+  chips.forEach(t=>{ const d=document.createElement('div'); d.className='chip'; d.innerHTML=t; el.appendChild(d); });
+}
+function renderAbilities(){
+  const el=$('abilitybar'); el.innerHTML='';
+  const p=cp();
+  if(!myTurn()) return;
+  const k=kingOf(p.id);
+  const kb=document.createElement('button'); kb.className='btn sm';
+  kb.textContent=`${k.label} (${COLORNAME[k.color]}${k.cost})`;
+  kb.disabled=p.king.used||!canPay(p,k.color,k.cost);
+  kb.onclick=()=>{ if(k.kind==='skeleton') useKing(null);
+    else { S_.pendingCard={mode:'target',kind:'king',d:{tgt:'kingability'}}; render(); } };
+  el.appendChild(kb);
+  if(p.manaToken){
+    const tb=document.createElement('button'); tb.className='btn sm'; tb.textContent='🪙 Mana Token';
+    tb.onclick=useManaToken; el.appendChild(tb);
+  }
+  if(S_.sel&&S_.sel.type==='unit'&&S_.sel.unit.tags.includes('necro')&&!S_.sel.unit.necroUsed&&canPay(p,'B',1)){
+    const nb=document.createElement('button'); nb.className='btn sm'; nb.textContent='💀 Necromancer (⚫1)';
+    nb.onclick=()=>useNecro(S_.sel.unit); el.appendChild(nb);
+  }
+}
+const RULES_HTML=`
+  <b>Victoria:</b> entra con una Unit al tile del Rey enemigo.<br>
+  <b>Movimiento:</b> gratis. 1 movimiento por Unit por turno; MOV = distancia. Entrar en combate lo termina.<br>
+  <b>Maná:</b> quema 1 carta por turno → +1 maná permanente de su color.<br>
+  <b>⛰️ Montaña:</b> Ground no entra ni atraviesa. <b>🌊 Río:</b> entrar cuesta 2 MOV; salir cuesta 1.<br>
+  <b>Terreno:</b> ⛰️1 Montaña + 🌊2 Ríos por jugador.<br>
+  <b>Combate:</b> daño simultáneo y persistente. Si el defensor muere y tú vives, conquistas el tile.<br>
+  <b>Reyes:</b> 🔴1 War March (+1 MOV) · ⚫2 Raise the Fallen (Skeleton) · 🟢1 Renewal (cura 2).<br>
+  <b>🥚 Dragon Egg:</b> no se mueve ni combate. Hatch 3 → 🐉 Ancient Dragon 8/10/3, vuela, diagonal, ignora terreno.<br>
+  <b>🌎 Field:</b> <u>solo puede haber UNO en juego</u>. Si el rival juega un Field, destruye el tuyo.<br>
+  <b>🪙 Mana Token:</b> el segundo jugador tiene uno, un solo uso, +1 maná universal.<br>
+  <b>Reveal:</b> al entrar por primera vez en territorio enemigo, su Rey queda visible.<br>
+  <b>Mano:</b> máximo 8 al terminar el turno. <b>Exhaustion:</b> robar sin deck reduce tu maná.`;
+function infoModal(){
+  const logHTML=(S_.log||[]).slice(-40).reverse().map(l=>`<div style="padding:2px 0;border-bottom:1px solid rgba(255,255,255,.04)">${l.msg}</div>`).join('')||'<div>—</div>';
+  const fields=[0,1].map(i=>P(i).field?`${FIELDNAME[P(i).field]} · ${P(i).deckName}`:null).filter(Boolean);
+  openOverlay(`<h2>Partida</h2>
+    <div class="rowflex" style="margin-bottom:10px">
+      ${fields.length?fields.map(f=>`<span class="chip on">${f}</span>`).join(''):'<span class="chip">Sin Field activo</span>'}
+    </div>
+    <div class="ptitle" style="margin-top:4px">Registro</div>
+    <div style="max-height:34dvh;overflow-y:auto;font-size:10.5px;line-height:1.5;color:var(--dim)">${logHTML}</div>
+    <div class="ptitle" style="margin-top:12px">Reglas</div>
+    <div class="rules">${RULES_HTML}</div>
+    <div style="text-align:right;margin-top:12px"><button class="btn primary" id="ok">Cerrar</button></div>`);
+  $('ok').onclick=()=>closeOverlay();
+}
+function render(){
+  if(!S_||HEADLESS) return;
+  if(S_.phase==='setup'){ return safe('setup',renderSetupView); }
+  const rb=$('rulesbox'); if(rb&&!rb.innerHTML) rb.innerHTML=RULES_HTML;
+  safe('cabecera',renderSides); safe('fases',renderPhases);
+  renderBoard(); safe('fields',renderFieldChip);
+  const lg=$('log');
+  if(lg && lg.children.length!==(S_.log||[]).length){
+    lg.innerHTML='';
+    (S_.log||[]).slice(-60).forEach(l=>{ const d=document.createElement('div'); d.innerHTML=l.msg; lg.appendChild(d); });
+    lg.scrollTop=lg.scrollHeight;
+  }
+  safe('mana',renderMana); safe('habilidades',renderAbilities);
+  safe('mano',renderHand); safe('hint',renderHint);
+  if(DETAIL) safe('detalle',renderDetail);
+}
+
+function tileEl(r,c){
+  const t=tile(r,c), d=document.createElement('div'), terr=territoryOf(r);
+  d.className='tile '+(terr===null?'neutral':'terr'+terr);
+  if(t.terrain) d.classList.add(t.terrain);
+  const fo = terr!==null?P(terr):null;
+  if(fo&&fo.field==='burn')  d.classList.add('fieldburn');
+  if(fo&&fo.field==='decay') d.classList.add('fielddecay');
+  if(fo&&fo.field==='grow')  d.classList.add('fieldgrow');
+  const co=document.createElement('div'); co.className='coord'; co.textContent=COLS[c]+(r+1); d.appendChild(co);
+  if(t.terrain){ const i=document.createElement('div'); i.className='terrIcon';
+    i.textContent=t.terrain==='mountain'?'⛰️':'🌊'; d.appendChild(i); }
+  const k=kingAt(r,c);
+  if(k){
+    d.classList.add('kingtile','k'+k.id);
+    if(S_.open||k.id===view()||k.king.revealed){
+      const e=document.createElement('div');
+      e.className='king'+((k.id===view()&&!k.king.revealed&&!S_.open)?' hidden':'');
+      e.textContent='👑'; d.appendChild(e);
+    }
+  }
+  if(t.unit){
+    const u=t.unit, e=document.createElement('div');
+    e.className='unit u'+u.owner+((!canMove(u)&&u.owner===S_.cur&&!u.tags.includes('egg'))?' spent':'');
+    e.innerHTML=`<div class="glyph">${u.glyph}</div>
+      <div class="stats"><span class="a">${effAtk(u,null)}</span><span class="sep">/</span><span class="h${u.hp<u.maxHp?' hurt':''}">${u.hp}</span></div>`;
+    if(u.rooted>0){ const t2=document.createElement('div'); t2.className='tagdot'; t2.textContent='⛓️'; e.appendChild(t2); }
+    else if(u.prevent>0){ const t2=document.createElement('div'); t2.className='tagdot'; t2.textContent='🛡️'; e.appendChild(t2); }
+    else if(u.antiair){ const t2=document.createElement('div'); t2.className='tagdot'; t2.textContent='🎯'; e.appendChild(t2); }
+    if(u.hatch>0){ const hb=document.createElement('div'); hb.className='hatchbadge'; hb.textContent=u.hatch; e.appendChild(hb); }
+    d.appendChild(e);
+    if(S_.sel&&S_.sel.type==='unit'&&S_.sel.unit===u) d.classList.add('sel');
+  }
+  const key=K(r,c);
+  if(S_.moveMap){
+    if(S_.moveMap.move[key]) d.classList.add('reach');
+    if(S_.moveMap.attack[key]||S_.moveMap.capture[key]) d.classList.add('attack');
+  }
+  if(S_.pendingCard){
+    const pc=S_.pendingCard;
+    if(pc.mode==='deploy'&&legalDeploy(r,c)) d.classList.add('deploy');
+    if(pc.mode==='target'&&legalTarget(pc,r,c)) d.classList.add('target');
+  }
+  if(S_.phase==='setup'&&SETUPQ&&!isBot(SETUPQ.pid)){
+    const pid=SETUPQ.pid;
+    if(SETUPQ.step==='king'){
+      if(r===baseRow(pid)&&!kingAt(r,c)) d.classList.add('deploy');
+    } else {
+      const rows=pid===0?[1,2]:[4,5];
+      if(rows.includes(r)&&!tile(r,c).terrain) d.classList.add('deploy');
+    }
+  }
+  if(d.addEventListener){
+    bindLongPress(d, ()=>clickTile(r,c), ()=>{ if(t.unit) showDetail(DB[t.unit.key],t.unit); });
+  } else { d.onclick=()=>clickTile(r,c); }
+  return d;
+}
+
+/* mantener pulsado ~380ms → abre la info; toque corto → acción normal */
+function bindLongPress(el, onTap, onHold){
+  let timer=null, held=false, sx=0, sy=0;
+  const start=(x,y)=>{ held=false; sx=x; sy=y;
+    timer=setTimeout(()=>{ held=true; onHold&&onHold(); },380); };
+  const cancel=()=>{ if(timer){clearTimeout(timer);timer=null;} };
+  const move=(x,y)=>{ if(Math.abs(x-sx)>10||Math.abs(y-sy)>10) cancel(); };
+  el.addEventListener&&el.addEventListener('touchstart',e=>{
+    const t=e.touches[0]; start(t.clientX,t.clientY); },{passive:true});
+  el.addEventListener&&el.addEventListener('touchmove',e=>{
+    const t=e.touches[0]; move(t.clientX,t.clientY); },{passive:true});
+  el.addEventListener&&el.addEventListener('touchend',e=>{
+    cancel(); if(held){ e.preventDefault&&e.preventDefault(); } else onTap&&onTap(); });
+  el.addEventListener&&el.addEventListener('touchcancel',cancel);
+  /* ratón: click normal, mantener pulsado también funciona */
+  el.addEventListener&&el.addEventListener('mousedown',e=>start(e.clientX,e.clientY));
+  el.addEventListener&&el.addEventListener('mousemove',e=>move(e.clientX,e.clientY));
+  el.addEventListener&&el.addEventListener('mouseup',()=>{ cancel(); if(!held) onTap&&onTap(); });
+  el.addEventListener&&el.addEventListener('mouseleave',cancel);
+  el.addEventListener&&el.addEventListener('contextmenu',e=>{ e.preventDefault&&e.preventDefault(); });
+  /* respaldo para entornos sin eventos táctiles */
+  el.onclick=el.onclick||null;
+}
+function cardEl(card,playable,onclick,selected){
+  const d=def(card), e=document.createElement('div');
+  e.className='card c'+d.color+(selected?' sel':'')+(playable?'':' dead');
+  const TY={unit:'Unidad',fast:'Rápido',slow:'Lento',field:'Field'};
+  const stats=d.type==='unit'
+    ? `<div class="cstats"><span class="a">⚔${d.atk}</span><span class="sep">·</span><span class="h">❤${d.hp}</span><span class="sep">·</span><span class="m">👣${d.mov}</span></div>`
+    : '';
+  e.innerHTML=`<div class="ccost">${d.cost}</div>
+    <div class="cglyph">${d.glyph||'✦'}</div>
+    <div class="cname">${d.name}</div>
+    <div class="ctype">${TY[d.type]||d.type}</div>
+    ${stats}<div class="rar">${d.rar}</div>`;
+  if(e.addEventListener){ bindLongPress(e, onclick, ()=>{ showDetail(d,null); }); }
+  else { e.onclick=onclick; }
+  return e;
+}
+
+function renderHand(){
+  const p=P(view()), el=$('hand'); el.innerHTML='';
+  if(isBot(p.id)&&isBot(1-p.id)){ /* bot vs bot: mostramos la mano del que juega */ }
+  p.hand.forEach((card,i)=>{
+    const d=def(card);
+    const sel=S_.sel&&S_.sel.type==='card'&&S_.sel.idx===i;
+    el.appendChild(cardEl(card,canPay(p,d.color,d.cost)||!p.burned,()=>selectCard(i),sel));
+  });
+  if(!p.hand.length){ const d=document.createElement('div'); d.className='chip'; d.textContent='Mano vacía'; el.appendChild(d); }
+  const hc=$('handcount'); if(hc) hc.textContent='('+p.hand.length+')';
+}
+function selectCard(i){
+  if(!myTurn()) return;
+  if(S_.sel&&S_.sel.type==='card'&&S_.sel.idx===i){ clearSel(); render(); return; }
+  S_.sel={type:'card',idx:i}; S_.moveMap=null; S_.pendingCard=null; render();
+}
+function renderHint(){
+  const hint=$('hint'), bar=$('actions');
+  bar.innerHTML='';
+  $('btnEnd').disabled=!myTurn();
+  const add=(label,cls,fn)=>{ const b=document.createElement('button'); b.className='btn sm '+(cls||'');
+    b.textContent=label; b.onclick=fn; bar.appendChild(b); };
+  if(!myTurn()){ hint.innerHTML = S_.winner!==null?'Partida terminada.':(isBot(S_.cur)?`🤖 ${cp().name} está pensando…`:'Turno del rival.'); return; }
+  const p=cp();
+  if(S_.pendingCard){ hint.textContent=S_.pendingCard.mode==='deploy'?'Elige un tile de tu Base':'Elige un objetivo'; return; }
+  if(S_.sel&&S_.sel.type==='card'){
+    const card=p.hand[S_.sel.idx]; if(!card){ clearSel(); return; }
+    const d=def(card);
+    hint.innerHTML=`<b>${d.name}</b> — ${d.text||'—'} <span style="opacity:.6">· mantén pulsado para ver la carta</span>`;
+    if(!p.burned) add('🔥 Quemar','',()=>burnCard(S_.sel.idx));
+    if(canPay(p,d.color,d.cost)){
+      if(d.type==='unit') add('Desplegar','primary',()=>{ S_.pendingCard={mode:'deploy',idx:S_.sel.idx,d}; render(); });
+      else if(d.tgt) add('Jugar','primary',()=>{ S_.pendingCard={mode:'target',idx:S_.sel.idx,d}; render(); });
+      else add('Jugar','primary',()=>playSpell(S_.sel.idx,null));
+    }
+    return;
+  }
+  if(S_.sel&&S_.sel.type==='unit'){
+    const u=S_.sel.unit;
+    if(u.rooted>0) hint.innerHTML=`<b>${u.name}</b> — ⛓️ inmovilizada este turno`;
+    else if(u.summoned) hint.innerHTML=`<b>${u.name}</b> — desplegada este turno`;
+    else if(!canMove(u)) hint.innerHTML=`<b>${u.name}</b> — ya se movió`;
+    else hint.innerHTML=`<b>${u.name}</b> ${effAtk(u,null)}/${u.hp} · MOV ${effMov(u)} · movimiento gratis`;
+    return;
+  }
+  hint.textContent='Toca una carta o una Unit.';
+}
+/* ---- ventana rápida (humano) ---- */
+function renderCombatWindow(){
+  const cw=S_.cw; if(!cw) return;
+  const responder=cw.phase===0?cw.att.owner:cw.def.owner, p=P(responder);
+  const o=cwOutcome();
+  const fast=p.hand.map((c,i)=>({c,i,d:def(c)})).filter(x=>x.d.type==='fast'&&canPay(p,x.d.color,x.d.cost));
+  openOverlay(`<h2>Ventana rápida</h2>
+    <p>${cw.phase===0?'El atacante':'El defensor'} puede jugar Fast Spells — <b style="color:var(--parch)">${p.name}</b></p>
+    <div class="combatline">
+      <div class="cbunit"><div class="big" style="color:#ff9a7a">${o.a}</div><div class="nm">${cw.att.name}<br>${cw.att.hp} HP</div></div>
+      <div class="vs">VS</div>
+      <div class="cbunit"><div class="big" style="color:#8ee6a5">${o.d}</div><div class="nm">${cw.def.name}<br>${cw.def.hp} HP</div></div>
+    </div>
+    <p style="font-size:11px">${cw.att.name} → ${cw.att.hp-o.d} HP ${o.attDies?'💀':''} · ${cw.def.name} → ${cw.def.hp-o.a} HP ${o.defDies?'💀':''}</p>
+    <div class="fastlist" id="fastlist"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px">
+      <button class="btn primary" id="cwNext">${cw.phase===0?'Pasar al defensor':'Resolver combate'}</button></div>`);
+  const fl=$('fastlist');
+  if(!fast.length) fl.innerHTML='<div class="chip">Sin Fast Spells jugables</div>';
+  fast.forEach(x=>fl.appendChild(cardEl(x.c,true,()=>{
+    const mine=responder===cw.att.owner?cw.att:cw.def, theirs=responder===cw.att.owner?cw.def:cw.att;
+    applyEffect(x.d,p,x.d.ctgt==='self'?mine:theirs); pay(p,x.d.color,x.d.cost);
+    p.hand.splice(x.i,1); p.discard.push(x.c); renderCombatWindow();
+  },false)));
+  $('cwNext').onclick=()=>{ if(cw.phase===0){ cw.phase=1; cwAdvance(); } else resolveCombat(); };
+}
+/* ---- modales ---- */
+function openDiscardModal(p){
+  openOverlay(`<h2>Límite de mano</h2><p>Descarta hasta quedarte con 8. Tienes ${p.hand.length}.</p><div class="dlist" id="dl"></div>`);
+  const dl=$('dl');
+  p.hand.forEach((c,i)=>dl.appendChild(cardEl(c,true,()=>{
+    p.discard.push(p.hand.splice(i,1)[0]);
+    if(p.hand.length<=8){ closeOverlay(); endTurnCore(); } else openDiscardModal(p);
+  },false)));
+}
+function openReclaim(cands,idx){
+  const p=cp();
+  openOverlay(`<h2>Reclaim</h2><p>Devuelve una Unit Black de coste ≤2 a tu mano.</p><div class="dlist" id="dl"></div>`);
+  const dl=$('dl');
+  cands.forEach(c=>dl.appendChild(cardEl(c,true,()=>{
+    p.discard.splice(p.discard.indexOf(c),1); p.hand.push(c);
+    const d=DB.reclaim; pay(p,d.color,d.cost);
+    const card=p.hand[idx];
+    if(card&&card.key==='reclaim'){ p.hand.splice(idx,1); p.discard.push(card); }
+    else { const j=p.hand.findIndex(h=>h.key==='reclaim'); if(j>=0) p.discard.push(p.hand.splice(j,1)[0]); }
+    log(`✨ Reclaim devuelve ${DB[c.key].name}`,p.id);
+    closeOverlay(); clearSel(); render();
+  },false)));
+}
+function showPile(p){
+  const cnt={}; p.discard.forEach(c=>cnt[c.key]=(cnt[c.key]||0)+1);
+  const rows=Object.entries(cnt).map(([k,n])=>`<div>${n}× ${DB[k].name}</div>`).join('')||'<div>Vacío</div>';
+  openOverlay(`<h2>Descarte — ${p.name}</h2><div class="rules" style="margin:10px 0">${rows}</div>
+    <div style="text-align:right"><button class="btn" onclick="closeOverlay()">Cerrar</button></div>`);
+}
+function showGameOver(why){
+  const w=P(S_.winner), total=Date.now()-S_.t0;
+  openOverlay(`<div class="gameover"><h2 style="letter-spacing:.3em">GAME OVER</h2>
+    <div class="big">${w.name}</div><p>${w.deckName} captura al Rey. ${why}.</p>
+    <div class="rules" style="text-align:left;margin:12px 0;border-top:1px dashed var(--line);padding-top:10px">
+      <b>Duración:</b> ${fmt(total)} · <b>${S_.turn}</b> turnos · ${(total/1000/Math.max(1,S_.turn)).toFixed(1)}s por turno<br>
+      <b>${P(0).name}:</b> ${fmt(P(0).ms)} · <b>${P(1).name}:</b> ${fmt(P(1).ms)}
+    </div>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+      <button class="btn primary" onclick="location.reload()">Nueva partida</button>
+      <button class="btn" id="goSim">Simular 200 partidas</button></div></div>`);
+  const b=$('goSim'); if(b) b.onclick=()=>simMenu();
+}
+function passScreen(){
+  const p=cp();
+  openOverlay(`<h2>Pasa el dispositivo</h2>
+    <p>Turno de <b style="color:var(--parch)">${p.name}</b> — ${p.deckName}.<br>El rival no debe ver tu Rey.</p>
+    <div style="text-align:right;margin-top:14px"><button class="btn primary" id="pgo">Estoy listo</button></div>`);
+  $('pgo').onclick=()=>{ closeOverlay(); startTurn(); };
+}
+function batchModal(n,match){
+  openOverlay(`<h2>Simulando…</h2><p>${n} partidas bot vs bot.</p>`);
+  setTimeout(()=>{
+    const r=runBatch(n,match);
+    const bars=Object.entries(r.hist).sort().map(([k,v])=>
+      `<div style="display:flex;gap:6px;align-items:center"><span style="width:52px">${k}</span>
+       <span style="height:9px;background:var(--gold);border-radius:4px;width:${Math.round(v/r.n*260)}px;display:inline-block"></span>
+       <span>${v}</span></div>`).join('');
+    const eggBlock = r.eggPlayed ? `<div class="rules" style="margin:10px 0">
+        🥚 <b>Dragon Egg</b><br>
+        Desplegado: <b>${r.eggPlayed}</b> · Hatch: <b>${r.eggHatched}</b>
+        (${(r.eggHatched/Math.max(1,r.eggPlayed)*100).toFixed(0)}% de los desplegados)<br>
+        Partidas ganadas tras Hatch: <b>${r.eggWins}/${r.eggHatched}</b>
+        ${r.eggHatched?`(${(r.eggWins/r.eggHatched*100).toFixed(0)}%)`:''}
+      </div>` : '';
+    openOverlay(`<h2>Resultado del lote</h2>
+      <div class="rules" style="margin:10px 0">
+        <b>${r.n}</b> partidas en ${(r.ms/1000).toFixed(1)}s<br><br>
+        P1 ${r.names[0]}: <b>${r.res[0]}</b> (${(r.res[0]/r.n*100).toFixed(0)}%)<br>
+        P2 ${r.names[1]}: <b>${r.res[1]}</b> (${(r.res[1]/r.n*100).toFixed(0)}%)<br>
+        Sin resolver (60+ turnos): <b>${r.res.draw}</b><br><br>
+        Turnos — media <b>${r.avg.toFixed(1)}</b> · mediana <b>${r.med}</b> · min ${r.min} · max ${r.max}
+      </div>
+      ${eggBlock}
+      <div class="rules" style="margin:10px 0">${bars}</div>
+      <p style="font-size:10.5px">Un "turno" = un turno de jugador. Una ronda completa son 2.</p>
+      <div style="text-align:right;display:flex;gap:8px;justify-content:flex-end">
+        <button class="btn" id="bk2">Volver</button>
+        <button class="btn primary" id="again">Otro lote</button></div>`);
+    $('again').onclick=()=>batchModal(n,match);
+    $('bk2').onclick=()=>simMenu();
+  },60);
+}
+
+/* ============================================================
+   SETUP
+   ============================================================ */
+let SETUP={mode:['human','bot'], decks:[0,1], open:false};
+function setupIntro(){
+  openOverlay(`<h2>SOVEREIGN</h2>
+    <p>${VERSION} — tres facciones. Gana quien entre con una Unit al tile del Rey enemigo.</p>
+    <div style="margin:12px 0">
+      <div style="font-size:10.5px;letter-spacing:.14em;color:var(--gold-dim);text-transform:uppercase">Player 1</div>
+      <div class="rowflex" style="margin:6px 0" id="d0"></div>
+      <div class="rowflex" style="margin:0 0 12px" id="m0"></div>
+      <div style="font-size:10.5px;letter-spacing:.14em;color:var(--gold-dim);text-transform:uppercase">Player 2 · 🪙 Mana Token</div>
+      <div class="rowflex" style="margin:6px 0" id="d1"></div>
+      <div class="rowflex" style="margin:0" id="m1"></div>
+    </div>
+    <div class="rowflex" id="vis" style="margin-bottom:6px"></div>
+    <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+      <button class="btn primary" id="go">Empezar</button>
+      <button class="btn" id="sim">Simular lote</button>
+    </div>`);
+  const DKICON=['🔴 Onslaught','⚫ Gravebound','🟢 Awakening'];
+  const draw=()=>{
+    [0,1].forEach(i=>{
+      const dl=$('d'+i); dl.innerHTML='';
+      DECKS.forEach((dk,j)=>{
+        const b=document.createElement('button');
+        b.className='btn sm'+(SETUP.decks[i]===j?' primary':'');
+        b.textContent=DKICON[j];
+        b.onclick=()=>{ SETUP.decks[i]=j; draw(); }; dl.appendChild(b);
+      });
+      const el=$('m'+i); el.innerHTML='';
+      ['human','bot'].forEach(m=>{
+        const b=document.createElement('button');
+        b.className='btn sm'+(SETUP.mode[i]===m?' primary':'');
+        b.textContent=m==='human'?'👤 Humano':'🤖 Bot';
+        b.onclick=()=>{ SETUP.mode[i]=m; draw(); }; el.appendChild(b);
+      });
+    });
+    const v=$('vis'); v.innerHTML='';
+    const bots=SETUP.mode.filter(m=>m==='bot').length;
+    if(bots===2){ SETUP.open=true; v.innerHTML='<div class="chip">Bot vs bot: ambos Reyes visibles</div>'; }
+    else if(bots===1){ SETUP.open=false; v.innerHTML='<div class="chip">El bot no ve tu Rey y tú no ves el suyo</div>'; }
+    else {
+      ['Reyes ocultos','Modo abierto'].forEach((lb,j)=>{
+        const b=document.createElement('button'); b.className='btn sm'+(SETUP.open===(j===1)?' primary':'');
+        b.textContent=lb; b.onclick=()=>{ SETUP.open=(j===1); draw(); }; v.appendChild(b);
+      });
+    }
+  };
+  draw();
+  $('go').onclick=()=>begin();
+  $('sim').onclick=()=>simMenu();
+}
+function simMenu(){
+  openOverlay(`<h2>Simulación por lotes</h2>
+    <p>200 partidas bot vs bot. Elige el enfrentamiento.</p>
+    <div class="rowflex" id="mm" style="margin:12px 0;flex-direction:column;gap:6px"></div>
+    <div style="text-align:right"><button class="btn" id="bk">Volver</button></div>`);
+  const M=[[0,1,'🔴 Onslaught vs ⚫ Gravebound'],[0,2,'🔴 Onslaught vs 🟢 Awakening'],
+           [2,1,'🟢 Awakening vs ⚫ Gravebound'],[1,2,'⚫ Gravebound vs 🟢 Awakening'],
+           [2,0,'🟢 Awakening vs 🔴 Onslaught']];
+  const mm=$('mm');
+  M.forEach(([a,b,lb])=>{
+    const btn=document.createElement('button'); btn.className='btn sm'; btn.style.width='100%';
+    btn.textContent=lb; btn.onclick=()=>batchModal(200,[a,b]); mm.appendChild(btn);
+  });
+  $('bk').onclick=()=>setupIntro();
+}
+function begin(){
+  S_=newState({open:SETUP.open,mode:SETUP.mode.slice(),decks:SETUP.decks.slice()});
+  S_.players.forEach(p=>{ p.deck=buildDeck(p.deckIdx); draw(p,6); });
+  log(`Sovereign — ${VERSION}`);
+  closeOverlay();
+  beginSetup();
+}
+/* ============================================================
+   COLOCACIÓN SOBRE EL MAPA REAL
+   SETUPQ guía el flujo: rey P1 → terreno P1 → rey P2 → terreno P2
+   ============================================================ */
+let SETUPQ=null;
+function beginSetup(){
+  SETUPQ={ pid:0, step:'king', need:null, placed:0 };
+  nextSetupStep(true);
+}
+function setupPrompt(){
+  if(!SETUPQ) return;
+  const p=P(SETUPQ.pid);
+  const bar=$('hint');
+  if(SETUPQ.step==='king'){
+    if(bar) bar.innerHTML=`👑 <b>${p.name}</b> (${p.deckName}): toca un tile de tu Base — <b>fila ${baseRow(SETUPQ.pid)+1}</b> — para esconder tu Rey`;
+  } else {
+    const need=SETUPQ.need;
+    const rows=SETUPQ.pid===0?'2 y 3':'5 y 6';
+    if(bar) bar.innerHTML=`${need==='mountain'?'⛰️ Montaña':'🌊 Río'} — <b>${p.name}</b>: toca un tile de tu territorio (filas ${rows}). Faltan <b>${3-SETUPQ.placed}</b>`;
+  }
+  const t=$('turnflag');
+  if(t) t.innerHTML=SETUPQ.step==='king'?'Colocando Reyes':'Colocando terreno';
+}
+function setupTerrainOrder(){ return ['mountain','river','river']; }
+function nextSetupStep(first){
+  if(!SETUPQ) return;
+  const pid=SETUPQ.pid;
+  /* --- BOT: resuelve solo --- */
+  if(isBot(pid)){
+    if(SETUPQ.step==='king'){
+      P(pid).king.col=Math.random()*NC|0;
+      log(`👑 ${P(pid).name} coloca su Rey`,pid);
+      SETUPQ.step='terrain'; SETUPQ.placed=0; SETUPQ.need=setupTerrainOrder()[0];
+      return nextSetupStep();
+    }
+    const rows=pid===0?[1,2]:[4,5];
+    setupTerrainOrder().forEach(kind=>{
+      for(let t=0;t<80;t++){ const r=rows[Math.random()*2|0], c=Math.random()*NC|0;
+        if(!tile(r,c).terrain){ tile(r,c).terrain=kind; break; } }
+    });
+    log(`${P(pid).name} coloca su terreno`,pid);
+    return advanceSetupPlayer();
+  }
+  /* --- HUMANO: espera clicks en el tablero --- */
+  if(SETUPQ.step==='terrain'&&SETUPQ.need===null) SETUPQ.need=setupTerrainOrder()[SETUPQ.placed];
+  if(first||true){
+    if(humanCount()===2) S_.viewer=pid;      // hotseat: cada quien ve lo suyo
+    render(); setupPrompt();
+  }
+}
+function advanceSetupPlayer(){
+  if(SETUPQ.pid===0){ SETUPQ={pid:1,step:'king',need:null,placed:0}; return nextSetupStep(); }
+  SETUPQ=null; return launch();
+}
+function setupClick(r,c){
+  if(!SETUPQ) return;
+  const pid=SETUPQ.pid;
+  if(isBot(pid)) return;
+  if(SETUPQ.step==='king'){
+    if(r!==baseRow(pid)) { flashHint('Debe ser un tile de tu Base'); return; }
+    P(pid).king.col=c;
+    log(`👑 ${P(pid).name} coloca su Rey`,pid);
+    SETUPQ.step='terrain'; SETUPQ.placed=0; SETUPQ.need=setupTerrainOrder()[0];
+    render(); setupPrompt(); return;
+  }
+  const rows=pid===0?[1,2]:[4,5];
+  if(!rows.includes(r)){ flashHint(`Debe ir en las filas ${rows[0]+1} o ${rows[1]+1}`); return; }
+  if(tile(r,c).terrain){ flashHint('Ese tile ya tiene terreno'); return; }
+  tile(r,c).terrain=SETUPQ.need;
+  SETUPQ.placed++;
+  if(SETUPQ.placed>=3){ log(`${P(pid).name} coloca su terreno`,pid); return advanceSetupPlayer(); }
+  SETUPQ.need=setupTerrainOrder()[SETUPQ.placed];
+  render(); setupPrompt();
+}
+function flashHint(msg){
+  const bar=$('hint'); if(!bar) return;
+  const prev=bar.innerHTML;
+  bar.innerHTML=`<span style="color:#ff8c7a">${msg}</span>`;
+  setTimeout(()=>{ setupPrompt(); },1200);
+}
+function launch(){
+  SETUPQ=null;
+  S_.phase='play'; closeOverlay();
+  S_.viewer = humanCount()===1?humanIndex():0;
+  log('El tablero está listo. Player 1 comienza.');
+  startClock(); startTurn();
+}
+
+/* ---- BOOT ---- */
+window.addEventListener('DOMContentLoaded',()=>{
+  $('btnEnd').onclick=()=>{ if(S_&&myTurn()) endTurn(); };
+  $('btnCancel').onclick=()=>{ if(S_&&myTurn()){ clearSel(); render(); } };
+  const bi=$('btnInfo'); if(bi) bi.onclick=()=>infoModal();
+  window.addEventListener('resize',()=>{ fitBoard(); });
+  if(window.visualViewport) window.visualViewport.addEventListener('resize',()=>fitBoard());
+  setupIntro();
+});
+window.closeOverlay=closeOverlay;
+
+</script>
 </body>
 </html>
