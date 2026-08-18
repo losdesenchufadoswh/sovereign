@@ -1,6 +1,64 @@
 # SOVEREIGN — Battle for the Crown
 
-**Alpha v0.5** — Three-faction card battler CCG
+**Alpha v0.6** — Card battler de tres Casas, cada una con su engine
+
+## Novedades v0.6 — Casas y engines
+
+Las facciones ya no son "Red / Black / Green". El color sigue siendo el sistema de maná,
+pero cada color es una **Casa** con identidad, criaturas y engine propios.
+
+| Casa | Maná | Engine |
+|------|------|--------|
+| 🦁 **House of Lions** | Red | DEPLOY → FORMATION → RALLY → ADVANCE → BREAKTHROUGH |
+| 🐺 **House of Wolves** | Black | BURY → GRAVEYARD → DEATH → RECLAIM → PAYOFF |
+| 🐉 **House of Dragons** | Green | RAMP → EGG → HATCH |
+
+### 🦁 House of Lions — 40 cartas (24 units · 7 fast · 6 slow · 3 field)
+
+Inspirado en los decks tipo Six Samurai: sueltos son soldados normales, juntos desbloquean efectos.
+
+- **Formation** — una Lion tiene al menos otra Lion aliada **ortogonalmente** adyacente.
+  La diagonal NO cuenta. En el tablero se marca con un aro dorado.
+- **Rally** — se activa al desplegar otra Lion desde tu mano.
+- **Advance** — se activa la primera vez que esa Unit entra al Mid.
+- **Rey: Marching Order** 🔴1 — una Unit aliada +1 MOV este turno.
+
+Cartas clave: Standard Bearer (aura +1 ATK a Lions adyacentes), Lion Commander (+1/+1 en
+Formation), Grand Marshal (el primer Rally del turno se activa dos veces), Lionheart Titan
+(en Formation su ATK no puede ser reducido), Reinforcements (despliega dentro del Mid,
+rompiendo a propósito la regla de "solo desde Base").
+
+### 🐺 House of Wolves — 40 cartas (22 units · 7 fast · 8 slow · 3 field)
+
+Quieres que tus propias cartas lleguen al Graveyard porque muchas ganan valor allí.
+
+- **Bury N** — manda las N cartas superiores de tu Deck al Graveyard.
+- **Death** — se dispara al morir la Unit.
+- **Corrupt** — un tile pierde los efectos de Field y de Mid Location hasta tu próximo turno.
+- **Rey: Raise the Fallen** ⚫2 — Skeleton 1/1 en tu Base (Token, fuera de las 40).
+
+Cartas clave: Bone Howler (si lo entierras desde el Deck, sale un Skeleton), Grave Stalker
+(+1/+1 con 5+ en el Graveyard), Deathfang Alpha (+1 ATK por cada 5, máx +3), Rot Shaman
+(Corrupt), Fenrir (destierra hasta 5 del Graveyard: +1/+1 por cada 2, máx +2/+2).
+
+### 🪦 El Graveyard es una zona jugable
+
+Los efectos que actúan desde el Graveyard se resuelven **desde ahí**: Gravecaller, Reclaim
+the Fallen, Call of the Pack y Fenrir abren un selector con el contenido real del cementerio,
+filtrado por lo que cada carta permite. El cementerio de cada jugador está en su esquina del
+tablero con contador, y se puede abrir en cualquier momento.
+
+### 🌍 Mid Location visible
+
+- **Anuncio a pantalla completa** al empezar el match, con el icono grande y el efecto.
+- **Etiqueta permanente** sobre la banda del Mid; se toca para releer el efecto.
+- Las 10 casillas del Mid se tiñen con el color de la Location activa.
+
+### 🎨 Visual
+
+Units rediseñadas como retrato enmarcado: marco por dueño, barra de vida, ATK en caja
+inferior izquierda, crest de Casa arriba a la izquierda, marcador de habilidad arriba a la
+derecha, badge de terreno abajo a la derecha, y flechas de movimiento en la Unit seleccionada.
 
 ## Novedades v0.5
 
@@ -90,6 +148,23 @@
 - `README.md` — This file
 
 No dependencies, no build step. Just open in browser.
+
+## Notas de balance (v0.6)
+
+400 partidas bot vs bot con las Casas nuevas, cada duelo por ambos lados:
+
+| Duelo | Gana P1 | Gana P2 | Tablas |
+|-------|--------:|--------:|-------:|
+| Lions (P1) vs Wolves (P2) | 62 | 45 | 13 |
+| Wolves (P1) vs Lions (P2) | 58 | 50 | 12 |
+| Lions vs Dragons | 52 | 28 | 0 |
+| Wolves vs Dragons | 44 | 33 | 3 |
+
+**Lions y Wolves quedaron casi parejos** (~50% vs ~46% sumando ambos lados). El rediseño
+resolvió la dominancia del rojo que arrastrábamos: antes Onslaught ganaba el 78%.
+
+**Dragons es ahora la Casa floja** — pierde contra las dos. Es el deck que no se rediseñó:
+sigue siendo el Awakening de v0.5 con nombre nuevo. Le toca su propio engine.
 
 ## Notas de balance (medido con el simulador, v0.5)
 
