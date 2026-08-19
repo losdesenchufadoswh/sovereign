@@ -2,6 +2,14 @@
 
 **Alpha v0.6** — Card battler de tres Casas, cada una con su engine
 
+## Novedades v0.6.1 — Identidad
+
+- **Logo oficial** como icono de app (`icon.png` 512×512) y en la pantalla de arranque.
+- **Pantalla de carga** de ~1.7 s con el logo, barra de progreso y mensajes. Se salta tocando.
+  El logo va incrustado como data URI (JPEG 160 KB aplanado sobre el fondo del juego,
+  4× más ligero que un PNG con alfa y sin borde visible).
+- **Modo app en iOS**: pantalla completa, barra de estado oscura, nombre "SOVEREIGN".
+
 ## Novedades v0.6 — Casas y engines
 
 Las facciones ya no son "Red / Black / Green". El color sigue siendo el sistema de maná,
@@ -94,6 +102,18 @@ derecha, badge de terreno abajo a la derecha, y flechas de movimiento en la Unit
 - **📱 Móvil** — todo entra en pantalla hasta 320px de ancho. Sin scroll lateral.
 
 > `KING_ATK` es ajustable desde la consola del navegador (`KING_ATK=2`) para balancear.
+
+## 📱 Instalar en el iPhone (pantalla de inicio)
+
+El icono y el modo app **solo funcionan servido por HTTP(S)**, no abriendo el archivo
+directamente. Con el repo publicado (GitHub Pages o cualquier host):
+
+1. Abre la URL en **Safari** (Chrome en iOS no instala iconos).
+2. Botón **Compartir** → **Añadir a pantalla de inicio**.
+3. Queda como app con el logo, a pantalla completa y sin barra de Safari.
+
+Archivos que lo hacen posible: `icon.png` (512×512) y `manifest.webmanifest`.
+Deben viajar siempre junto a `index.html`.
 
 ## Quick Start
 
