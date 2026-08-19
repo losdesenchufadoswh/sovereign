@@ -1,6 +1,41 @@
 # SOVEREIGN — Battle for the Crown
 
-**Alpha v0.6** — Card battler de tres Casas, cada una con su engine
+**Alpha v0.7** — Card battler de tres Casas, cada una con su engine
+
+## Novedades v0.7 — Cartas ilustradas
+
+Lions y Wolves ya no son un emoji con números: **las 33 cartas distintas de las dos Casas
+tienen su lámina**, más los dos Reyes. 35 ilustraciones en total.
+
+- **En la mano** — cada carta muestra su ilustración recortada, con el nombre y las stats
+  debajo. El coste sigue en la esquina, y se pone verde cuando algo te lo abarata.
+- **Mantén pulsado** (~380 ms) sobre una carta de la mano, sobre una Unit del tablero o
+  sobre tu Rey → se abre **la lámina entera**, con su texto y sus stats impresas.
+  Si es una Unit que está en juego, debajo salen además sus stats **actuales**
+  (vida real, ATK con buffs, MOV) y su rejilla de movimiento.
+- **En el tablero no cambia nada**: las Units siguen siendo el retrato compacto con barra
+  de vida y ATK, que es lo que se lee de un vistazo en una casilla.
+- **Dragons sigue con sus glyphs** hasta que tenga arte propio.
+
+### Dónde vive el arte
+
+| Carpeta | Qué es | Tamaño |
+|---|---|---|
+| `art/<clave>.jpg` | lámina completa, 620 px de ancho | ~125 KB · 4,4 MB total |
+| `art/s/<clave>.jpg` | solo la ilustración, 200×154, para la mano | ~9 KB · 317 KB total |
+
+Las imágenes se cargan bajo demanda (`loading="lazy"`), así que una mano de 7 cartas
+son unos 60 KB. Para añadir arte a una carta nueva basta con dejar los dos JPEG con el
+nombre de su clave en `DB` y añadir esa clave al conjunto `ART` dentro de `index.html`.
+
+### Servidor local
+
+`serve.js` levanta el juego por HTTP, que es lo que hace falta para que el icono de iOS
+y el manifest funcionen (con `file://` no se aplican):
+
+```
+node serve.js     →  http://localhost:8777
+```
 
 ## Novedades v0.6.1 — Identidad
 
@@ -164,10 +199,22 @@ Deben viajar siempre junto a `index.html`.
 
 ## File Structure
 
-- `index.html` — Complete game (HTML + CSS + JS in one file)
-- `README.md` — This file
+- `index.html` — el juego entero (HTML + CSS + JS)
+- `art/`, `art/s/` — las 35 láminas de Lions y Wolves (completa y miniatura)
+- `icon.png`, `manifest.webmanifest` — icono y modo app en iOS
+- `serve.js` — servidor estático para probarlo por HTTP
+- `README.md` — este archivo
 
-No dependencies, no build step. Just open in browser.
+Sin dependencias ni build. Se abre en el navegador; el arte va en carpeta aparte
+porque incrustarlo en el HTML lo dejaría en más de 4 MB de base64.
+
+## Pendiente
+
+- **House of Dragons** sigue sin engine propio y sin arte — es el mazo de v0.5 con
+  nombre nuevo, y se nota en el winrate (~37%).
+- **Dos costes no cuadran** entre la lámina y el código, sin tocar por ahora para no
+  mover el balance a ciegas: `Call of the Pack` (lámina 3, juego 5) y
+  `Grave Mist` (lámina 2, juego 3).
 
 ## Notas de balance (v0.6)
 

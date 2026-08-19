@@ -219,6 +219,14 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);co
 .cstats .a{color:#ffcf7a} .cstats .h{color:#7ce87c} .cstats .m{color:#8fd0ff}
 .cstats .sep{color:var(--dim);font-weight:400}
 
+/* --- carta con ilustración: la lámina arriba, nombre y stats debajo --- */
+.card.art{padding:0;overflow:hidden;background:#07090c}
+.card.art .cart{display:block;width:100%;aspect-ratio:100/77;object-fit:cover;
+  border-bottom:1px solid rgba(0,0,0,.65)}
+.card.art .cfoot{padding:4px 3px 4px;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent)}
+.card.art .cname{min-height:0;text-shadow:0 1px 3px #000}
+.card.art .cstats{background:none;margin-top:2px}
+
 .popscrim{position:fixed;inset:0;z-index:55;display:none}
 .popscrim.show{display:block}
 .cardpop{position:fixed;z-index:60;left:50%;bottom:0;transform:translate(-50%,20px);
@@ -253,6 +261,14 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);co
 .dflavor{padding:0 9px 8px;font-size:10px;color:var(--gold-dim);line-height:1.4}
 .dmeta{display:flex;flex-wrap:wrap;gap:4px;padding:0 9px 9px}
 .dmeta span{font-size:9px;color:var(--dim);border:1px solid var(--line);border-radius:20px;padding:2px 7px}
+/* --- detalle con lámina: se ve la carta entera, sin recorte --- */
+.cardpop.artpop{width:min(370px,calc(100vw - 18px));max-height:calc(100vh - 20px);overflow:auto}
+.detail.art{position:relative;background:#07090c;border-color:var(--gold-dim)}
+.dartfull{display:block;width:100%;height:auto;border-radius:10px}
+.dx.float{position:absolute;top:6px;right:8px;z-index:2;width:24px;height:24px;border-radius:50%;
+  background:rgba(6,9,12,.78);border:1px solid var(--line2);color:var(--txt);
+  display:grid;place-items:center;font-size:13px;padding:0}
+.detail.art .dstats{border-top:none}
 .dmov{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:0 9px 9px}
 .mcell{aspect-ratio:1;border-radius:3px;background:#0d1218;border:1px solid var(--line)}
 .mcell.ok{background:rgba(63,145,66,.55);border-color:var(--grnglow)}
@@ -498,7 +514,7 @@ const LOCATIONS = {
 const LOC_KEYS = Object.keys(LOCATIONS);
 const locIs = k => !!S_ && S_.location===k;
 const locNow = () => (S_&&S_.location) ? LOCATIONS[S_.location] : null;
-const VERSION = 'Alpha v0.6.1';
+const VERSION = 'Alpha v0.7';
 /* El Rey se defiende: pega KING_ATK a quien intente entrar en su tile.
    No tiene HP — no se le mata a daño, solo se le captura sobreviviendo al golpe. */
 let KING_ATK = 3;   // ajustable en consola para balancear: KING_ATK=2
@@ -655,9 +671,12 @@ const DECKS = [
       living_earth:3 } },
 ];
 const KINGS = [
-  { label:'👑 Marching Order', kind:'mov', color:'R', cost:1, text:'🔴1: una Unit aliada +1 MOV este turno' },
-  { label:'👑 Raise the Fallen', kind:'skeleton', color:'B', cost:2, text:'⚫2: Skeleton 1/1 en tu Base' },
-  { label:'👑 Renewal', kind:'heal', color:'G', cost:1, text:'🟢1: una Unit aliada recupera 2 HP' },
+  { label:'👑 Marching Order', kind:'mov', color:'R', cost:1, text:'🔴1: una Unit aliada +1 MOV este turno',
+    key:'king_lion', name:'Kingslayer', type:'king', rar:'M', glyph:'👑' },
+  { label:'👑 Raise the Fallen', kind:'skeleton', color:'B', cost:2, text:'⚫2: Skeleton 1/1 en tu Base',
+    key:'king_wolf', name:'King Roderic Varkhan', type:'king', rar:'M', glyph:'👑' },
+  { label:'👑 Renewal', kind:'heal', color:'G', cost:1, text:'🟢1: una Unit aliada recupera 2 HP',
+    key:'king_green', name:'Rey de los Dragones', type:'king', rar:'M', glyph:'👑' },
 ];
 const HOUSE_OF = k => (DB[k]&&DB[k].house)||null;
 const kingOf = pid => KINGS[P(pid).deckIdx];
@@ -699,6 +718,26 @@ function buildDeck(di){
 }
 function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];} return a; }
 const def = c => DB[c.key];
+
+/* ---------------- ILUSTRACIONES ----------------
+   Lions y Wolves tienen carta ilustrada en art/. La miniatura (art/s/) va en la
+   mano; la grande se abre al mantener pulsado. Dragons sigue con su glyph. */
+Object.keys(DB).forEach(k=>{ DB[k].key=k; });
+const ART = new Set([
+  /* Lions */
+  'lion_recruit','shield_brother','banner_squire','twinblade_veteran','royal_pathfinder',
+  'standard_bearer','war_captain','lion_commander','royal_cavalier','grand_marshal',
+  'lionheart_titan','stand_together','hold_the_line','call_to_arms','reinforcements',
+  'for_the_crown','war_camp',
+  /* Wolves */
+  'grave_pup','fallen_scout','bone_howler','grave_stalker','rot_shaman','gravecaller',
+  'warden_of_dead','deathfang_alpha','fenrir','wither','grave_instinct','burial_rite',
+  'reclaim_fallen','corpse_offering','call_of_the_pack','grave_mist',
+  /* Reyes */
+  'king_lion','king_wolf',
+]);
+const artFull  = k => ART.has(k) ? 'art/'+k+'.jpg'   : null;
+const artThumb = k => ART.has(k) ? 'art/s/'+k+'.jpg' : null;
 
 /* ---------------- HELPERS ---------------- */
 const P = i => S_.players[i];
@@ -2243,19 +2282,31 @@ function renderDetail(){
   if(live&&live.prevent>0) extra.push(`🛡️ Previene ${live.prevent} daño`);
   if(live&&!canMove(live)&&live.owner===S_.cur&&!live.tags.includes('egg')) extra.push('✓ Ya actuó');
   const deckName=(DECKS.find(x=>x.color===d.color)||{}).name||'—';
-  el.innerHTML=`<div class="detail ${d.color}">
-    <div class="dhead"><div class="dcost">${d.cost}</div><div class="dname">${d.name}</div>
-      <div class="dx" id="dxbtn">✕</div></div>
-    <div class="dart">${d.glyph||'✦'}</div>
-    ${stats}
-    <div class="dtext">${d.text||'—'}</div>
-    ${extra.length?`<div class="dflavor">${extra.join('<br>')}</div>`:''}
-    <div class="dmeta"><span>${COLORNAME[d.color]} ${d.cost} maná</span><span>${TYPE[d.type]||d.type}</span>
-      <span>${deckName}</span><span>${RAR[d.rar]||d.rar}</span></div>
-    ${live?'<div class="dmov" id="dmovgrid"></div>':''}</div>`;
+  const art=artFull(d.key);
+  if(art){
+    /* La lámina ya trae coste, nombre, texto y stats impresas: se muestra entera.
+       Debajo solo lo que la carta no puede saber — el estado en el tablero. */
+    el.innerHTML=`<div class="detail art ${d.color}">
+      <div class="dx float" id="dxbtn">✕</div>
+      <img class="dartfull" src="${art}" alt="${d.name}" decoding="async">
+      ${live?stats:''}
+      ${extra.length?`<div class="dflavor">${extra.join('<br>')}</div>`:''}
+      ${live?'<div class="dmov" id="dmovgrid"></div>':''}</div>`;
+  } else {
+    el.innerHTML=`<div class="detail ${d.color}">
+      <div class="dhead"><div class="dcost">${d.cost}</div><div class="dname">${d.name}</div>
+        <div class="dx" id="dxbtn">✕</div></div>
+      <div class="dart">${d.glyph||'✦'}</div>
+      ${stats}
+      <div class="dtext">${d.text||'—'}</div>
+      ${extra.length?`<div class="dflavor">${extra.join('<br>')}</div>`:''}
+      <div class="dmeta"><span>${COLORNAME[d.color]} ${d.cost} maná</span><span>${TYPE[d.type]||d.type}</span>
+        <span>${deckName}</span><span>${RAR[d.rar]||d.rar}</span></div>
+      ${live?'<div class="dmov" id="dmovgrid"></div>':''}</div>`;
+  }
   const x=$('dxbtn'); if(x) x.onclick=()=>clearDetail();
   if(live) renderMovGrid(live);
-  if(pop) pop.classList.add('show');
+  if(pop){ pop.classList.toggle('artpop',!!art); pop.classList.add('show'); }
   if(sc){ sc.classList.add('show'); sc.onclick=()=>clearDetail(); }
 }
 function renderMovGrid(u){
@@ -2562,7 +2613,11 @@ function tileEl(r,c){
     }
   }
   if(d.addEventListener){
-    bindLongPress(d, ()=>clickTile(r,c), ()=>{ if(t.unit) showDetail(DB[t.unit.key],t.unit); });
+    bindLongPress(d, ()=>clickTile(r,c), ()=>{
+      if(t.unit) showDetail(DB[t.unit.key],t.unit);
+      /* el Rey solo se puede mirar si ya es visible para quien mira */
+      else if(k&&(S_.open||k.id===view()||k.king.revealed)) showDetail(KINGS[k.deckIdx],null);
+    });
   } else { d.onclick=()=>clickTile(r,c); }
   return d;
 }
@@ -2598,11 +2653,21 @@ function cardEl(card,playable,onclick,selected){
     ? `<div class="cstats"><span class="a">⚔${d.atk}</span><span class="sep">·</span><span class="h">❤${d.hp}</span><span class="sep">·</span><span class="m">👣${cardMov(d)}</span></div>`
     : '';
   const shown=S_?effCost(view(),d):d.cost;
-  e.innerHTML=`<div class="ccost"${shown<d.cost?' style="border-color:#7ce87c;color:#7ce87c"':''}>${shown}</div>
-    <div class="cglyph">${d.glyph||'✦'}</div>
-    <div class="cname">${d.name}</div>
-    <div class="ctype">${TY[d.type]||d.type}</div>
-    ${stats}<div class="rar">${d.rar}</div>`;
+  const cost=`<div class="ccost"${shown<d.cost?' style="border-color:#7ce87c;color:#7ce87c"':''}>${shown}</div>`;
+  const art=artThumb(d.key);
+  if(art){
+    /* carta ilustrada: la lámina llena el hueco y el nombre/stats van encima */
+    e.classList.add('art');
+    e.innerHTML=`${cost}
+      <img class="cart" src="${art}" alt="" loading="lazy" decoding="async">
+      <div class="cfoot"><div class="cname">${d.name}</div>${stats}</div>`;
+  } else {
+    e.innerHTML=`${cost}
+      <div class="cglyph">${d.glyph||'✦'}</div>
+      <div class="cname">${d.name}</div>
+      <div class="ctype">${TY[d.type]||d.type}</div>
+      ${stats}<div class="rar">${d.rar}</div>`;
+  }
   if(e.addEventListener){ bindLongPress(e, onclick, ()=>{ showDetail(d,null); }); }
   else { e.onclick=onclick; }
   return e;
